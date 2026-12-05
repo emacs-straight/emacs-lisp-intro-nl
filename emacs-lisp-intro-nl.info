@@ -13681,16 +13681,16 @@ zelf.
 
      M-x customize
 
-and find that the group for editing files of text is called ‘Text’.
-Enter that group by clicking or typing <RET> on it.  Text Mode Hook is
-one of the group's members; click on the triangular button (or on the
-‘Show Value’ button which replaces that on text-only terminals) to its
-left to show its various options.  Then you can click (or type <RET> if
-you are on a text-only terminal) on its options, such as
-‘turn-on-auto-fill’, to set or reset the values.  After you click (or
-type <RET>) on the ‘State’ button and select ‘Save for Future Sessions’,
-Emacs will write an expression into your ‘.emacs’ file.  It will look
-like this:
+en ontdek dat de groep voor het editen van tekstbestanden ‘Text’ heet.
+Betreedt de groep door te klikken of door <RET> er op te typen.  Text
+Mode Hook is een van de leden van de groep, klik aan de linkerkant op de
+driehoekige button (of op de ‘Show Value’ button die deze op
+alleen-tekst terminals vervangt) om zijn diverse opties te zien.  Nu kun
+je op een van de opties klikken (of <RET> typen waarneer je op een
+alleen-tekst terminal werkt), zoals ‘turn-on-auto-fill’, om een waarde
+te zetten of te resetten.  Nadat je op de ‘State’ button klikt (of <RET>
+typt) en ‘Save for Future Sessions’ selecteert, schijft Emacs een
+expressie in je ‘.emacs’ bestand.  Deze ziet er zo uit:
 
      (custom-set-variables
        ;; custom-set-variables was added by Custom.
@@ -13736,7 +13736,7 @@ Het zal daardoor jouw handgeschreven expressie overrulen.  Dit kan geen
 kwaad.  Onthoudt welke expressie actief is als je dit doet.  Wanneer je
 dat vergeet kan je in de war raken.
 
-   Zolang je onthoudt elke waarden gezet zijn, heb je geen problemen.
+   Zolang je onthoudt welke waarden gezet zijn, heb je geen problemen.
 De waarden zijn in elk geval in je initialisatiebestand gezet, dat
 meestal ‘.emacs’ heet.
 
@@ -13744,7 +13744,7 @@ meestal ‘.emacs’ heet.
 expressies.
 
    Overigens om meer compleet te zijn inzake de defines: ‘debsubst’
-definieert een inline functie.  De systax is net als die van ‘defun’.
+definieert een inline functie.  De syntax is net als die van ‘defun’.
 ‘defconst’ definieert een symbool als een constante.  Het doel is dat
 zowel programma's als gebruikers nooit aan waarde wijzigen die gezet is
 met ‘defconst’.  (Je kunt het wijzigen, de waarde is gezet als een
@@ -13816,8 +13816,8 @@ te onthouden om hier te kijken om mijzelf te herinneren.
 
 File: emacs-lisp-intro-nl.info,  Node: Tekst en auto-fill,  Next: Mail aliasen,  Prev: Een init bestand beginnen,  Up: Initialisatie van Emacs
 
-16.4 Text and Auto Fill Mode
-============================
+16.4 Text en Auto Fill Mode
+===========================
 
 Nu komen we bij het gedeelte dat Text mode en Auto fill aanzet(1).
 
@@ -13881,9 +13881,9 @@ het!, Auto Fill mode aanzet.
 uit die aan Text mode gehooked zijn.  Dus elk keer dat Emacs Text mode
 aanzet, zet Emacs ook Auto Fill mode aan.
 
-   In het kort, de eerste regel zort dat Emacs in Text mode gaat wanneer
-je een bestand bewerkt, tenzij de bestandnaam extensie, de eerste
-niet-lege regel of lokale variabelen Emacs anders zeggen.
+   In het kort, de eerste regel zorgt dat Emacs in Text mode gaat
+wanneer je een bestand bewerkt, tenzij de bestandnaam extensie, de
+eerste niet-lege regel of lokale variabelen Emacs anders vertellen.
 
    Text mode stelt, naast andere acties, de syntax table in om voor
 schrijvers makkelijk te werken.  In Text mode beschouwt Emacs een
@@ -14129,7 +14129,7 @@ mode dat ‘@group’ in een Texinfo bestand invoegt.  Ik gebruik dit
 commando vaak en geef de voorkeur aan het typen van drie toestaanslagen
 ‘C-c C-c g’ in plaast van zes aanslagen ‘@ g r o u p’.  (‘@group’ en het
 bijbehorende ‘@end group’ zijn commando's die alle omsloten tekst bij
-elkaar op een bladzijdeh houdt.  Veel meerregelige voorbeelden in dit
+elkaar op een bladzijde houdt.  Veel meerregelige voorbeelden in dit
 boek zijn omgeven door ‘@group ... @end group’.)
 
    Hier is de ‘texinfo-insert-@group’ functiedefinitie:
@@ -14244,8 +14244,8 @@ functie aan.
 
    Emacs start sneller met autoloaded functies omdat hun libraries niet
 meteen geladen worden, maar je moet iets langer wachten wanneer je zo'n
-functie voor het eerst gebruikt, terwijl het bestand waar het in staat
-is geëvalueerd.
+functie voor het eerst gebruikt, totdat het bestand waar het in staat is
+geëvalueerd.
 
    Weinig gebruikte functies worden vaak autoloaded.  De library
 ‘loaddefs.el’ bevat duizenden autoloaded functies, van ‘5x5’ tot ‘zone’.
@@ -14644,7 +14644,7 @@ geval ‘help-echo’, gevolgd door een waarde, in dit geval een string.
 Het tweede, derde en vierde element van dit nieuwe string-formaat kan
 worden herhaald.
 
-   *Note Text Properties: (elisp)Text Properties, en zi *note Mode Line
+   *Note Text Properties: (elisp)Text Properties, en *note Mode Line
 Format: (elisp)Mode Line Format, voor meer informatie.
 
    ‘mode-line-buffer-identification’ toont het naam van het huidige
@@ -14861,7 +14861,7 @@ expressie in de ‘driehoek-met-bug’.  Het buffer ziet er zo uit:
 Typ nu opnieuw, langzaam acht keer ‘d’.  Elke keer dat je ‘d’ typt,
 evalueert Emacs een volgende expressie in de functiedefinitie.
 
-   Uiteindelijk ziet het buffer zer zo uit:
+   Uiteindelijk ziet het buffer er zo uit:
 
      Debugger entered--beginning evaluation of function call form:
      * (setq getal (1= getal))
@@ -14922,9 +14922,9 @@ File: emacs-lisp-intro-nl.info,  Node: debug-on-quit,  Next: edebug,  Prev: debu
 Naast het zetten van ‘debug-on-error’ of het aanroepen van
 ‘debug-on-entry’, zijn er twee andere manieren om ‘debug’ te starten.
 
-   Je kunt steeds wanneer ‘C-g’ (‘keyboard-quit’) typt ‘debug’ starten
-door de variabele ‘debug-on-quit’ op ‘t’ te zetten.  Dit is zinvol om
-oneindige loops te debuggen.
+   Je kunt steeds wanneer je ‘C-g’ (‘keyboard-quit’) typt ‘debug’
+starten door de variabele ‘debug-on-quit’ op ‘t’ te zetten.  Dit is
+zinvol om oneindige loops te debuggen.
 
    Of je neemt een regel met de tekst ‘(debug)’ op in je code waar je de
 debugger wilt starten, zoals dit:
@@ -14978,7 +14978,7 @@ alleen in Emacs Lisp mode of in Lisp Interaction mode.)
 
    Echter, om deze functiedefinitie voor Edebug voor te bereiden, moet
 je eerst de code “instrumenteren” met een ander commando.  Je doet dit
-door de cursors in of direct achter de definitie te plaatsen en dan het
+door de cursor in of direct achter de definitie te plaatsen en dan het
 volgende te typen:
 
      M-x edebug-defun <RET>
@@ -18523,66 +18523,66 @@ Node: Standaard configuratie591375
 Ref: Standaard configuratie-Footnote-1593501
 Node: Systeem-brede init593823
 Node: defcustom596084
-Node: Een init bestand beginnen602485
-Node: Tekst en auto-fill605016
-Ref: Tekst en auto-fill-Footnote-1609337
-Ref: Tekst en auto-fill-Footnote-2609630
-Node: Mail aliasen609940
-Node: Indent Tabs Mode610899
-Node: Key bindings611898
-Node: Keymaps617154
-Node: Bestanden laden619988
-Node: Autoload623360
-Node: Eenvoudige uitbreiding626379
-Ref: Eenvoudige uitbreiding-Footnote-1628981
-Node: X11 kleuren629270
-Ref: X11 kleuren-Footnote-1631164
-Node: Diverse631332
-Node: Mode line635692
-Node: Debuggen.641541
-Node: debug642443
-Node: debug-on-entry645743
-Node: debug-on-quit650202
-Node: edebug651252
-Node: Debuggen oefeningen655476
-Node: Conclusie657290
-Node: de-de662755
-Node: Killring665597
-Node: Wat de killring doet666394
-Node: current-kill667937
-Node: Code voor current-kill668637
-Node: current-kill begrijpen671475
-Node: Body van current-kill672312
-Node: Uitwijding over fout675634
-Node: Het element vaststellen676867
-Node: yank680625
-Node: yank-pop683890
-Node: ring bestand686470
-Node: Volledige grafiek686865
-Node: Gelabeld voorbeeld687737
-Node: print-graph varlist689796
-Node: print-Y-axis691574
-Node: toon-Y-as in detail692422
-Node: Hoogte van label693270
-Node: Bereken het restant695336
-Node: Y-as element699350
-Node: Y-axis-column703250
-Node: toon-Y-as enalaatste704809
-Node: print-X-axis706821
-Node: Overeenkomsten verschillen708162
-Node: X-as merktekens708996
-Node: De gehele grafiek afdrukken716085
-Node: De finale versie717220
-Node: Test print-graph721631
-Node: Woorden in defuns grafisch weergeven723345
-Node: lambda726126
-Node: mapcar727949
-Node: Een andere bug730107
-Node: Finale afgedrukte grafiek735765
-Node: Free Software and Free Manuals736738
-Node: GNU Free Documentation License743033
-Node: Index768215
-Node: Over de auteur807396
+Node: Een init bestand beginnen602534
+Node: Tekst en auto-fill605065
+Ref: Tekst en auto-fill-Footnote-1609388
+Ref: Tekst en auto-fill-Footnote-2609681
+Node: Mail aliasen609991
+Node: Indent Tabs Mode610950
+Node: Key bindings611949
+Node: Keymaps617205
+Node: Bestanden laden620038
+Node: Autoload623410
+Node: Eenvoudige uitbreiding626428
+Ref: Eenvoudige uitbreiding-Footnote-1629030
+Node: X11 kleuren629319
+Ref: X11 kleuren-Footnote-1631213
+Node: Diverse631381
+Node: Mode line635741
+Node: Debuggen.641587
+Node: debug642489
+Node: debug-on-entry645789
+Node: debug-on-quit650247
+Node: edebug651300
+Node: Debuggen oefeningen655523
+Node: Conclusie657337
+Node: de-de662802
+Node: Killring665644
+Node: Wat de killring doet666441
+Node: current-kill667984
+Node: Code voor current-kill668684
+Node: current-kill begrijpen671522
+Node: Body van current-kill672359
+Node: Uitwijding over fout675681
+Node: Het element vaststellen676914
+Node: yank680672
+Node: yank-pop683937
+Node: ring bestand686517
+Node: Volledige grafiek686912
+Node: Gelabeld voorbeeld687784
+Node: print-graph varlist689843
+Node: print-Y-axis691621
+Node: toon-Y-as in detail692469
+Node: Hoogte van label693317
+Node: Bereken het restant695383
+Node: Y-as element699397
+Node: Y-axis-column703297
+Node: toon-Y-as enalaatste704856
+Node: print-X-axis706868
+Node: Overeenkomsten verschillen708209
+Node: X-as merktekens709043
+Node: De gehele grafiek afdrukken716132
+Node: De finale versie717267
+Node: Test print-graph721678
+Node: Woorden in defuns grafisch weergeven723392
+Node: lambda726173
+Node: mapcar727996
+Node: Een andere bug730154
+Node: Finale afgedrukte grafiek735812
+Node: Free Software and Free Manuals736785
+Node: GNU Free Documentation License743080
+Node: Index768262
+Node: Over de auteur807443
 
 End Tag Table
 

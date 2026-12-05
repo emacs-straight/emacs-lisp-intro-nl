@@ -16579,16 +16579,16 @@ M-x customize
 @end smallexample
 
 @noindent
-and find that the group for editing files of text is called @samp{Text}.
-Enter that group by clicking or typing @key{RET} on it.  Text Mode Hook is
-one of the group's members; click on the triangular button (or on the
-@samp{Show Value} button which replaces that on text-only terminals) to its
-left to show its various options.  Then you can click (or type @key{RET} if
-you are on a text-only terminal) on its options, such as
-@code{turn-on-auto-fill}, to set or reset the values.  After you click (or
-type @key{RET}) on the @samp{State} button and select @samp{Save for Future
-Sessions}, Emacs will write an expression into your @file{.emacs} file.  It
-will look like this:
+en ontdek dat de groep voor het editen van tekstbestanden @samp{Text}
+heet. Betreedt de groep door te klikken of door @key{RET} er op te
+typen. Text Mode Hook is een van de leden van de groep, klik aan de
+linkerkant op de driehoekige button (of op de @samp{Show Value} button die
+deze op alleen-tekst terminals vervangt) om zijn diverse opties te zien. Nu
+kun je op een van de opties klikken (of @key{RET} typen waarneer je op een
+alleen-tekst terminal werkt), zoals @code{turn-on-auto-fill}, om een waarde
+te zetten of te resetten. Nadat je op de @samp{State} button klikt (of
+@key{RET} typt) en @samp{Save for Future Sessions} selecteert, schijft Emacs
+een expressie in je @file{.emacs} bestand. Deze ziet er zo uit:
 
 @smallexample
 @group
@@ -16644,7 +16644,7 @@ expressie. Het zal daardoor jouw handgeschreven expressie overrulen. Dit kan
 geen kwaad. Onthoudt welke expressie actief is als je dit doet. Wanneer je
 dat vergeet kan je in de war raken.
 
-Zolang je onthoudt elke waarden gezet zijn, heb je geen problemen. De
+Zolang je onthoudt welke waarden gezet zijn, heb je geen problemen. De
 waarden zijn in elk geval in je initialisatiebestand gezet, dat meestal
 @file{.emacs} heet. 
 
@@ -16654,7 +16654,7 @@ expressies.
 @findex defsubst
 @findex defconst
 Overigens om meer compleet te zijn inzake de defines: @code{debsubst}
-definieert een inline functie. De systax is net als die van
+definieert een inline functie. De syntax is net als die van
 @code{defun}. @code{defconst} definieert een symbool als een constante. Het
 doel is dat zowel programma's als gebruikers nooit aan waarde wijzigen die
 gezet is met @code{defconst}. (Je kunt het wijzigen, de waarde is gezet als
@@ -16744,7 +16744,7 @@ net als de conventies voor commentaar---maar was altijd in staat te
 onthouden om hier te kijken om mijzelf te herinneren.
 
 @node Tekst en auto-fill
-@section Text and Auto Fill Mode
+@section Text en Auto Fill Mode
 
 Nu komen we bij het gedeelte dat Text mode en Auto fill aanzet@footnote{Deze
 sectie stelt instellingen voor die meer geschikt zijn voor schrijvers. Voor
@@ -16843,9 +16843,9 @@ Elke keer als Emacs Text mode aanzet, dan voert Emacs de commando's uit die
 aan Text mode gehooked zijn. Dus elk keer dat Emacs Text mode aanzet, zet
 Emacs ook Auto Fill mode aan.
 
-In het kort, de eerste regel zort dat Emacs in Text mode gaat wanneer je een
-bestand bewerkt, tenzij de bestandnaam extensie, de eerste niet-lege regel
-of lokale variabelen Emacs anders zeggen.
+In het kort, de eerste regel zorgt dat Emacs in Text mode gaat wanneer je
+een bestand bewerkt, tenzij de bestandnaam extensie, de eerste niet-lege
+regel of lokale variabelen Emacs anders vertellen.
 
 Text mode stelt, naast andere acties, de syntax table in om voor schrijvers
 makkelijk te werken. In Text mode beschouwt Emacs een apostrof als onderdeel
@@ -17144,9 +17144,9 @@ Texinfo mode dat @samp{@@group} in een Texinfo bestand invoegt. Ik gebruik
 dit commando vaak en geef de voorkeur aan het typen van drie toestaanslagen
 @kbd{C-c C-c g} in plaast van zes aanslagen @kbd{@@ g r o u
 p}. (@samp{@@group} en het bijbehorende @samp{@@end group} zijn commando's
-die alle omsloten tekst bij elkaar op een bladzijdeh houdt. Veel
-meerregelige voorbeelden in dit boek zijn omgeven door @samp{@@group @dots{}
-@@end group}.)
+die alle omsloten tekst bij elkaar op een bladzijde houdt. Veel meerregelige
+voorbeelden in dit boek zijn omgeven door @samp{@@group @dots{} @@end
+group}.)
 
 @need 1250
 Hier is de @code{texinfo-insert-@@group} functiedefinitie:
@@ -17281,7 +17281,7 @@ bestand dat de definitie bevat en roept daarna de functie aan.
 
 Emacs start sneller met autoloaded functies omdat hun libraries niet meteen
 geladen worden, maar je moet iets langer wachten wanneer je zo'n functie
-voor het eerst gebruikt, terwijl het bestand waar het in staat is
+voor het eerst gebruikt, totdat het bestand waar het in staat is
 geëvalueerd.
 
 Weinig gebruikte functies worden vaak autoloaded. De library
@@ -17804,8 +17804,8 @@ tweede, derde en vierde element van dit nieuwe string-formaat kan worden
 herhaald.
 
 @xref{Text Properties, , Text Properties, elisp, The GNU Emacs Lisp
-Reference Manual}, en zi @ref{Mode Line Format, , Mode Line Format, elisp,
-The GNU Emacs Lisp Reference Manual}, voor meer informatie.
+Reference Manual}, en @ref{Mode Line Format, , Mode Line Format, elisp, The
+GNU Emacs Lisp Reference Manual}, voor meer informatie.
 
 @code{mode-line-buffer-identification} toont het naam van het huidige
 buffer. Het is een lijst die begint met @code{(#("%12b" 0 4 @dots{}}. De
@@ -18072,7 +18072,7 @@ Typ nu opnieuw, langzaam acht keer @kbd{d}. Elke keer dat je @kbd{d} typt,
 evalueert Emacs een volgende expressie in de functiedefinitie.
 
 @need 1750
-Uiteindelijk ziet het buffer zer zo uit:
+Uiteindelijk ziet het buffer er zo uit:
 
 @smallexample
 @group
@@ -18150,7 +18150,7 @@ Naast het zetten van @code{debug-on-error} of het aanroepen van
 starten.
 
 @findex debug-on-quit
-Je kunt steeds wanneer @kbd{C-g} (@code{keyboard-quit}) typt @code{debug}
+Je kunt steeds wanneer je @kbd{C-g} (@code{keyboard-quit}) typt @code{debug}
 starten door de variabele @code{debug-on-quit} op @code{t} te zetten. Dit is
 zinvol om oneindige loops te debuggen.
 
@@ -18219,7 +18219,7 @@ commando alleen in Emacs Lisp mode of in Lisp Interaction mode.)
 @need 1500
 Echter, om deze functiedefinitie voor Edebug voor te bereiden, moet je eerst
 de code @dfn{instrumenteren} met een ander commando. Je doet dit door de
-cursors in of direct achter de definitie te plaatsen en dan het volgende te
+cursor in of direct achter de definitie te plaatsen en dan het volgende te
 typen:
 
 @smallexample

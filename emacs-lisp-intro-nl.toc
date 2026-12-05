@@ -196,7 +196,7 @@
 @numsecentry{Systeembrede initialisatiebestanden}{16.1}{Systeem-brede init}{204}
 @numsecentry{Variabelen specificeren met @code {defcustom}}{16.2}{defcustom}{204}
 @numsecentry{Starten met een @file {.emacs} bestand}{16.3}{Een init bestand beginnen}{206}
-@numsecentry{Text and Auto Fill Mode}{16.4}{Tekst en auto-fill}{207}
+@numsecentry{Text en Auto Fill Mode}{16.4}{Tekst en auto-fill}{207}
 @numsecentry{Mail aliasen}{16.5}{Mail aliasen}{209}
 @numsecentry{Indent Tabs Mode}{16.6}{Indent Tabs Mode}{209}
 @numsecentry{Enkele keybindings}{16.7}{Key bindings}{210}
