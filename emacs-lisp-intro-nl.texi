@@ -18518,7 +18518,7 @@ niet-woord-vormende karakters.
 @end smallexample
 
 @noindent
-Opnieuw, niet nuttig
+Opnieuw, niet nuttig.
 
 Hier is het patroon dat ik gebruik. Het is niet perfect, maar goed
 genoeg. @w{@samp{\\b}} matcht de lege string, onder voorwaarde dat het aan
@@ -18616,12 +18616,12 @@ Kopieer daarna elke regel van het volgende voorbeeld in de killring. Je kunt
 elke regel killen met @kbd{C-k} of markeren en dan kopiëren met @kbd{M-w}.
 
 @noindent
-(In a read-only buffer, such as the @file{*info*} buffer, the kill command,
-@kbd{C-k} (@code{kill-line}), will not remove the text, merely copy it to
-the kill ring.  However, your machine may beep at you.  Alternatively, for
-silence, you may copy the region of each line with the @kbd{M-w}
-(@code{kill-ring-save}) command.  You must mark each line for this command
-to succeed, but it does not matter at which end you put point or mark.)
+(In een read-only buffer zoals het @file{*info*} buffer verwijdert het kill
+commando @kbd{C-k} (@code{kill-line}) geen tekst, maar kopieert die naar de
+killring. De machine kan naar je beepen. Anders, voor stilte, kun je de
+region van elke regel met het @kbd{M-w} (@code{kill-ring-save}) commando
+kopiëren. Je moet elke regel markeren om dit commando te succesvol uit te
+voeren, maar het is niet belangrijk aan welk uiteinde je point of mark zet.)
 
 @need 1250
 @noindent

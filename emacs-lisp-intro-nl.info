@@ -15228,7 +15228,7 @@ niet-woord-vormende karakters.
 
      \\(\\(\\w+\\)\\W*\\)\\1
 
-Opnieuw, niet nuttig
+Opnieuw, niet nuttig.
 
    Hier is het patroon dat ik gebruik.  Het is niet perfect, maar goed
 genoeg.  ‘\\b’ matcht de lege string, onder voorwaarde dat het aan het
@@ -15306,12 +15306,13 @@ vier.  Evalueer het volgende:
 Kopieer daarna elke regel van het volgende voorbeeld in de killring.  Je
 kunt elke regel killen met ‘C-k’ of markeren en dan kopiëren met ‘M-w’.
 
-(In a read-only buffer, such as the ‘*info*’ buffer, the kill command,
-‘C-k’ (‘kill-line’), will not remove the text, merely copy it to the
-kill ring.  However, your machine may beep at you.  Alternatively, for
-silence, you may copy the region of each line with the ‘M-w’
-(‘kill-ring-save’) command.  You must mark each line for this command to
-succeed, but it does not matter at which end you put point or mark.)
+(In een read-only buffer zoals het ‘*info*’ buffer verwijdert het kill
+commando ‘C-k’ (‘kill-line’) geen tekst, maar kopieert die naar de
+killring.  De machine kan naar je beepen.  Anders, voor stilte, kun je
+de region van elke regel met het ‘M-w’ (‘kill-ring-save’) commando
+kopiëren.  Je moet elke regel markeren om dit commando te succesvol uit
+te voeren, maar het is niet belangrijk aan welk uiteinde je point of
+mark zet.)
 
 Roep deze calls op volgorde aan, zodat vijf elementen de killring
 proberen te vullen.
@@ -18547,42 +18548,42 @@ Node: edebug651300
 Node: Debuggen oefeningen655523
 Node: Conclusie657337
 Node: de-de662802
-Node: Killring665644
-Node: Wat de killring doet666441
-Node: current-kill667984
-Node: Code voor current-kill668684
-Node: current-kill begrijpen671522
-Node: Body van current-kill672359
-Node: Uitwijding over fout675681
-Node: Het element vaststellen676914
-Node: yank680672
-Node: yank-pop683937
-Node: ring bestand686517
-Node: Volledige grafiek686912
-Node: Gelabeld voorbeeld687784
-Node: print-graph varlist689843
-Node: print-Y-axis691621
-Node: toon-Y-as in detail692469
-Node: Hoogte van label693317
-Node: Bereken het restant695383
-Node: Y-as element699397
-Node: Y-axis-column703297
-Node: toon-Y-as enalaatste704856
-Node: print-X-axis706868
-Node: Overeenkomsten verschillen708209
-Node: X-as merktekens709043
-Node: De gehele grafiek afdrukken716132
-Node: De finale versie717267
-Node: Test print-graph721678
-Node: Woorden in defuns grafisch weergeven723392
-Node: lambda726173
-Node: mapcar727996
-Node: Een andere bug730154
-Node: Finale afgedrukte grafiek735812
-Node: Free Software and Free Manuals736785
-Node: GNU Free Documentation License743080
-Node: Index768262
-Node: Over de auteur807443
+Node: Killring665645
+Node: Wat de killring doet666442
+Node: current-kill668000
+Node: Code voor current-kill668700
+Node: current-kill begrijpen671538
+Node: Body van current-kill672375
+Node: Uitwijding over fout675697
+Node: Het element vaststellen676930
+Node: yank680688
+Node: yank-pop683953
+Node: ring bestand686533
+Node: Volledige grafiek686928
+Node: Gelabeld voorbeeld687800
+Node: print-graph varlist689859
+Node: print-Y-axis691637
+Node: toon-Y-as in detail692485
+Node: Hoogte van label693333
+Node: Bereken het restant695399
+Node: Y-as element699413
+Node: Y-axis-column703313
+Node: toon-Y-as enalaatste704872
+Node: print-X-axis706884
+Node: Overeenkomsten verschillen708225
+Node: X-as merktekens709059
+Node: De gehele grafiek afdrukken716148
+Node: De finale versie717283
+Node: Test print-graph721694
+Node: Woorden in defuns grafisch weergeven723408
+Node: lambda726189
+Node: mapcar728012
+Node: Een andere bug730170
+Node: Finale afgedrukte grafiek735828
+Node: Free Software and Free Manuals736801
+Node: GNU Free Documentation License743096
+Node: Index768278
+Node: Over de auteur807459
 
 End Tag Table
 
