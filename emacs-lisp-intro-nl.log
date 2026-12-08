@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdfetex 2025.11.26)  5 DEC 2026 22:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdfetex 2025.11.26)  7 DEC 2026 22:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -746,9 +746,9 @@ vate the mark.[]
 ckages/emacs-lisp-intro-nl/lambda-1-nl.png> [260] </home/elpa/elpa/packages/ema
 cs-lisp-intro-nl/lambda-2-nl.png> </home/elpa/elpa/packages/emacs-lisp-intro-nl
 /lambda-3-nl.png> [261] [262]
-Overfull \hbox (19.42705pt too wide) in paragraph at lines 20740--20740
+Overfull \hbox (24.152pt too wide) in paragraph at lines 20740--20740
  []    @reducedtt (toon-X-as-numbered-line     tic-number leading-spaces horizo
-ntal-step))[] 
+ntale-stap))[] 
 
 @hbox(6.25+2.0)x361.34999
 .@glue(@leftskip) 21.68121
@@ -769,7 +769,7 @@ texinfo.tex: doing @include of doclicense.texi
 Here is how much of TeX's memory you used:
  5518 strings out of 497075
  67982 string characters out of 6206386
- 131925 words of memory out of 5000000
+ 132031 words of memory out of 5000000
  5995 multiletter control sequences out of 15000+600000
  37169 words of font info for 128 fonts, out of 8000000 for 9000
  57 hyphenation exceptions out of 8191
@@ -795,7 +795,7 @@ fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/tex
 live/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
-Output written on emacs-lisp-intro-nl.pdf (298 pages, 1089294 bytes).
+Output written on emacs-lisp-intro-nl.pdf (298 pages, 1089271 bytes).
 PDF statistics:
  3771 PDF objects out of 4296 (max. 8388607)
  3324 compressed objects within 34 object streams

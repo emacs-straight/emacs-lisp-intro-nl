@@ -878,7 +878,7 @@ De @code{print-Y-axis} functie
 * Y-axis-column::            Een lijst van y-as labels genereren.
 * toon-Y-as enalaatste::     Nog niet finale versie
 
-De @code{print-X-as} functie
+De @code{toon-X-as} functie
 
 
 
@@ -19323,7 +19323,7 @@ nieuwe @code{let} voor @code{toon-grafiek}.
 @smallexample
 @group
 (let ((hoogte (apply 'max getallenlijst)) ; @r{Eerste versie..}
-      (symbol-width (length grafiek-wit)))
+      (symboolbreedte (length grafiek-wit)))
 @end group
 @end smallexample
 
@@ -19479,7 +19479,7 @@ willen we de waarde zetten op het eerstvolgende veelvoud van vijf. Dit is
 eenvoudige rekenkunde met functies waar we al vertrouwd mee zijn. Eerst
 deleen we de waarde van @code{hoogte} door vijf om vast te stellen hoeveel
 keer vijf in het getal past. Dus, vijf gaat twee keer in twaalf. Wanneer we
-één bij dit quotiënt optellen en met vijf vermenigvuldigen, rijgen we de
+één bij dit quotiënt optellen en met vijf vermenigvuldigen, krijgen we de
 waarde van het eerstvolgende meervoud van vijf dat groter dan de
 hoogte. Vijf gaat twee keer in twaalf. Tel een bij twee op en vermenigvuldig
 dat met met vijf. Het resultaat is vijftien, wat het eerste meervoud van
@@ -19509,7 +19509,7 @@ Met deze term en een @code{if} expressie, maken we het volgende:
 @group
 (if (zerop (% hoogte Y-as-label-spacing))
     hoogte
-  ;; @r{else}
+  ;; @r{anders}
   (* (1+ (/ hoogte Y-as-label-spacing))
      Y-as-label-spacing)))
 @end group
@@ -19563,7 +19563,7 @@ Wanneer we de vertikale as tonen, willen we elke vijf regels strings
 invoegen zoals @w{@samp{5 -}} en @w{@samp{10 - }}. Bovendien willen de
 getallen en streepjes netjes uitlijnen, dus moeten spaties aan kortere
 getallen voorafgaan. Wanneer sommige strings uit twee cijfers bestaan,
-moeten de strings met een eencijferig beginnen met een spatie voor het
+moeten de strings met een eencijferig getal beginnen met een spatie voor het
 getal.
 
 @findex number-to-string
@@ -19606,8 +19606,8 @@ en de lengte van het getal op de top van de grafiek.
 @end smallexample
 
 Deze waarde wordt uitgerekend door de functie @code{print-grafiek} in de
-varlist als @code{complete-Y-label-breedte} en doorgegeven. (Merk op date er
-niet aan dachten dit in de varlist op te nemen toen we die eerder
+varlist als @code{complete-Y-label-breedte} en doorgegeven. (Merk op dat wij
+er niet aan dachten dit in de varlist op te nemen toen we die eerder
 voorstelden.)
 
 Om een complete verticale as label te maken wordt een tic merkteken aan een
@@ -19642,7 +19642,7 @@ keer) wordt berekend door @code{print-grafiek}.
 @end smallexample
 
 De functie @code{Y-as-element} plakt de inleidende spaties, voor zover die
-er zijn, het getal, als een string en het merkteken aan elkaar.
+er zijn, het getal als een string en het merkteken aan elkaar.
 
 Om uit te zoeken hoeveel inleidende spaties het label moet krijgen, trekt de
 functie de lengte van het label---de lengte van het getal plus de lengte van
@@ -19666,7 +19666,7 @@ spaties en het merkteken geplakt wordt.
 @appendixsubsec De Y-as kolom maken
 
 De voorgaande functies leveren alle tool nodig om een functie te construeren
-die ene lijst van genummerde en blanco strings genereert om in te voegen als
+die een lijst van genummerde en blanco strings genereert om in te voegen als
 label voor de verticale as.
 
 @findex Y-axis-column
@@ -19777,20 +19777,20 @@ Yank de @code{grafiek-body-tonen} expressie in het minibuffer met @kbd{C-y}
 Druk op @key{RET} om de expressie te evalueren.
 @end enumerate
 
-Emacs will print labels vertically, the top one being @w{@samp{10 -@w{ }}}.
-(The @code{print-graph} function will pass the value of
-@code{height-of-top-line}, which in this case will end up as 15, thereby
-getting rid of what might appear as a bug.)
+Emacs toont de labels vertikaal, de bovenste is @w{@samp{10 -@w{ }}}. (De
+functie @code{toon-grafiek} geeft de waarde van @code{hoogte-van-top-line}
+door, wat in dit geval 15 is, en op die manier dat als een bug gezien kan
+worden oplost.)
 
 @need 2000
 @node print-X-axis
-@appendixsec De @code{print-X-as} functie
+@appendixsec De @code{toon-X-as} functie
 @cindex As, horizontaal tonen
 @cindex X-as tonen
 @cindex Toon horizontale as
 @cindex Horizontale as tonen
 
-X-as labes lijken erg op Y as labes, behvale dat de merktekens boven een
+X-as labes lijken erg op Y as labes, behalve dat de merktekens boven een
 regel met getallen staan. De labels moeten er zo uitzien:
 
 @smallexample
@@ -19801,8 +19801,8 @@ regel met getallen staan. De labels moeten er zo uitzien:
 @end smallexample
 
 Het eerste merkteken staat onder de eerste kolom van de grafiek en wordt
-voorafgegaan door meerdere spatie. Deze spates geven ruimte in rijen er
-boven voor de Y-as labels. De tweede, derde ne volgende merktekens staan op
+voorafgegaan door meerdere spaties. Deze spates geven ruimte in rijen er
+boven voor de Y-as labels. De tweede, derde en volgende merktekens staan op
 gelijke afstand, overeenkomstig met de waarde van @code{X-as-label-spacing}.
 
 De tweede rij van de X-as bestaat uit getallen, voorafgegaan door meerdere
@@ -19810,7 +19810,7 @@ spaties en eveneens gescheiden volgens de waarde van de variabele
 @code{X-as-label-spacing}.
 
 De waarde van de variabele @code{X-as-label-spacing} zelf moet gemeten
-woorden in eenheden van @code{symbol-width}, omdat je de breedte van de
+woorden in eenheden van @code{symboolbreedte}, omdat je de breedte van de
 symbolen die je gebruikt om de grafiek te tonen zou willen aanpassen zonder
 de manier waarop de grafiek wordt gelabeld te veranderen.
 
@@ -19835,15 +19835,15 @@ Dit is een proces in drie stappen:
 @enumerate
 @item
 Schrijf een functie om de X-as merktekens te tonen,
-@code{print-X-as-tic-line}.
+@code{toon-X-as-tic-line}.
 
 @item
 Schrijf een functie om de X getallen te tonen,
-@code{print-X-as-genummerd-line}.
+@code{toon-X-as-genummerd-line}.
 
 @item
 Schrijf een functie die beide regels toont, de functie @code{toon-X-as}, met
-@code{print-X-as-tic-line} en @code{print-X-as-genummerd-line}.
+@code{toon-X-as-tic-line} en @code{toon-X-as-genummerd-line}.
 @end enumerate
 
 @node X-as merktekens
@@ -19904,7 +19904,7 @@ De code ziet er zo uit:
 (concat
  (make-string
   ;; @r{Maak een string spaties.}
-  (-  (* symbol-width X-as-label-spacing)
+  (-  (* symboolbreedte X-as-label-spacing)
       (length X-as-tic-symbol))
   ? )
  ;; @r{Plak spaties aan X-as-tic-symbol.}
@@ -19943,7 +19943,7 @@ van de getallenlijst, en het aantal merktekens in de horizontale as:
 @group
 ;; merkteken-breedte
 @dots{}
-(* symbol-width X-axs-label-spacing)
+(* symboolbreedte X-axs-label-spacing)
 @end group
 
 @group
@@ -19971,7 +19971,7 @@ tonen:
     ;; @r{Voeg tweede merkteken op juiste plaats in.}
     (insert (concat
              (make-string
-              (-  (* symbol-width X-as-label-spacing)
+              (-  (* symboolbreedte X-as-label-spacing)
                   ;; @r{Voeg witte ruimte in naar volgende merkteken.}
                   (* 2 (length X-as-tic-symbol)))
               ? )
@@ -19996,7 +19996,7 @@ Eerst maken we een genummerd element met spaties voor elk getal:
 (defun X-as-element (getal)
   "Construeer een genummerd X-as element."
   (let ((leading-spaces
-         (-  (* symbol-width X-as-label-spacing)
+         (-  (* symboolbreedte X-as-label-spacing)
              (length (number-to-string getal)))))
     (concat (make-string leading-spaces ? )
             (number-to-string getal))))
@@ -20020,7 +20020,7 @@ met nummer 1 onder de eerste kolom.
     (insert (concat
              (make-string
               ;; @r{Voeg witte ruimte in tot het volgende getal.}
-              (-  (* symbol-width X-as-label-spacing) 2)
+              (-  (* symboolbreedte X-as-label-spacing) 2)
               ? )
              (number-to-string getal)))
 @end group
@@ -20054,8 +20054,8 @@ en de twee toon-regel functies aanroept.
           (make-string volle-Y-label-breedte ? ))
 @end group
 @group
-       ;; symbol-width @r{wordt verstrekt door} grafiek-body-tonen
-       (tic-width (* symbol-width X-as-label-spacing))
+       ;; symboolbreedte @r{wordt verstrekt door} grafiek-body-tonen
+       (tic-width (* symboolbreedte X-as-label-spacing))
        (X-length (length getallenlijst))
 @end group
 @group
@@ -20065,7 +20065,7 @@ en de twee toon-regel functies aanroept.
 @end group
 @group
           ;; @r{Maak een string van spaties.}
-          (-  (* symbol-width X-as-label-spacing)
+          (-  (* symboolbreedte X-as-label-spacing)
               (length X-as-tic-symbol))
           ? )
 @end group
@@ -20102,7 +20102,7 @@ Kopieer de volgende expressie:
 @group
 (progn
  (let ((volle-Y-label-breedte 5)
-       (symbol-width 1))
+       (symboolbreedte 1))
    (toon-X-as
     '(1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16))))
 @end group
@@ -20195,11 +20195,11 @@ functie ziet er zo uit:
 @group
 ;;; @r{Finale versie.}
 (defun Y-as-kolom
-  (hoogte width-of-label &optional vertical-step)
+  (hoogte breedte-van-label &optional vertikale-stap)
   "Construeer lijst van labels voor de Y as.
 HOOGTE is maximum hoogte van de grafiek.
-WIDTH-OF-LABEL is maximum breedte van label.
-VERTICAL-STEP, een optie, is een positieve integer
+BREEDTE-VAN-LABEL is maximum breedte van label.
+VERTIKALE-STAP, een optie, is een positieve integer
 die voor elke regel specificeert hoeveel een Y-as label
 toeneemt.
 Een stap van vijf bijvoorbeeld betekent dat elke regel
@@ -20207,7 +20207,7 @@ vijf eenheden van de grafiek is."
 @end group
 @group
   (let (Y-as
-        (getal-per-regel (or vertical-step 1)))
+        (getal-per-regel (or vertikale-stap 1)))
     (while (> hoogte 1)
       (if (zerop (% hoogte Y-as-label-spacing))
 @end group
@@ -20217,22 +20217,22 @@ vijf eenheden van de grafiek is."
                 (cons
                  (Y-as-element
                   (* hoogte getal-per-regel)
-                  width-of-label)
+                  breedte-van-label)
                  Y-as))
 @end group
 @group
         ;; @r{Anders, voeg spaties in.}
         (setq Y-as
               (cons
-               (make-string width-of-label ? )
+               (make-string breedte-van-label ? )
                Y-as)))
       (setq hoogte (1- hoogte)))
 @end group
 @group
     ;; @r{Invoegen basis regel.}
     (setq Y-as (cons (Y-as-element
-                        (or vertical-step 1)
-                        width-of-label)
+                        (or vertikale-stap 1)
+                        breedte-van-label)
                        Y-as))
     (nreverse Y-as)))
 @end group
@@ -20246,9 +20246,9 @@ dus @code{grafiek-body-tonen} moet worden aangepast om die te accepteren.
 @smallexample
 @group
 ;;; @r{Finale versie.}
-(defun grafiek-body-gonen (getallenlijst hoogte symboolbreedte)
+(defun grafiek-body-tonen (getallenlijst hoogte symboolbreedte)
   "Toon een staafgrafiek of the NUMBERS-LIST.
-The numbers-list consists of the Y-as values.
+De getallenlijst bestaat uit de Y-as waarden.
 HOOGTE is maximum hoogte van de grafiek.
 SYMBOOLBREEDTE is getal van elke kolom."
 @end group
@@ -20279,13 +20279,13 @@ Tenslotte de code voor de @code{toon-grafiek} functie:
 @group
 ;;; @r{Finale versie.}
 (defun toon-grafiek
-  (getallenlijst &optional vertical-step)
+  (getallenlijst &optional vertikale-stap)
   "Toon gelabelde staafgrafiek van de GETALLENLIJST.
 De getallenlijst bestaat uit de Y-as waarden.
 @end group
 
 @group
-Optioneel speficieert VERTICAL-STEP, een positieve
+Optioneel speficieert VERTIKALE-STAP, een positieve
  integer, hoe veel een Y as label toeneemt bij elke
 regel.  Een stap van 5 bijvoorbeeld betekent dat
 elke rij vijf eenheden is."
@@ -20305,24 +20305,24 @@ elke rij vijf eenheden is."
                Y-as-label-spacing)))
 @end group
 @group
-         (vertical-step (or vertical-step 1))
+         (vertikale-stap (or vertikale-stap 1))
          (volle-Y-label-breedte          (length
 @end group
 @group
            (concat
             (number-to-string
-             (* hoogte-van-top-line vertical-step))
+             (* hoogte-van-top-line vertikale-stap))
             Y-as-tic))))
 @end group
 
 @group
     (toon-Y-as
-     hoogte-van-top-line volle-Y-label-breedte vertical-step)
+     hoogte-van-top-line volle-Y-label-breedte vertikale-stap)
 @end group
 @group
-    (grafiek-body-tonen
-     getallenlijst hoogte-van-top-line symboolbreedte)
-    (print-X-as getallenlijst)))
+    (graph-body-print
+     numbers-list height-of-top-line symbol-width)
+    (print-X-axis numbers-list)))
 @end group
 @end smallexample
 
@@ -20382,8 +20382,8 @@ Emacs toont een grafiek die er zo uit ziet:
 @end smallexample
 
 @need 1200
-Anderzijds, als je @code{toon-grafiek} een @code{vertical-step} waarde van 2
-doorgeeft, door deze expressie te evalueren:
+Anderzijds, als je @code{toon-grafiek} een @code{vertikale-stap} waarde van
+2 doorgeeft, door deze expressie te evalueren:
 
 @smallexample
 (toon-grafiek '(3 2 5 6 7 5 3 4 6 4 3 2 1) 2)
@@ -20466,8 +20466,8 @@ Evalueer het volgende:
 
 @noindent
 Op mijn oude machine duurde dit ongeveer een uur. Het ging door 303 Lisp
-bestanden in mijn installatie van Emacs versie 19.23. Na al daar rekenen, de
-@code{lijst-voor-grafiek} had deze waarde:
+bestanden in mijn installatie van Emacs versie 19.23. Na al dat rekenen had
+de @code{lijst-voor-grafiek} deze waarde:
 
 @smallexample
 @group
@@ -20663,9 +20663,9 @@ noodzakelijkerwijs dat geen had veel woorden of symbolen.)
 @cindex Verraderlijk type bug
 
 Ik zei ``bijna klaar om te tonen''! Natuurlijk is er een bug in de functie
-@code{toon-grafiek} @dots{} Het heeft een optie @code{vertical-step} maar
-geen optie @code{horizontal-step}. De @code{top-of-range} schaal gaat van 10
-tot 300 in stappen van tien. Maar de functie @code{toon-grafiek} toont
+@code{toon-grafiek} @dots{} Het heeft een optie @code{vertikale-stap} maar
+geen optie @code{horizontale-stap}. De @code{top-of-range} schaal gaat van
+10 tot 300 in stappen van tien. Maar de functie @code{toon-grafiek} toont
 alleen stappen van 1.
 
 Dit is een klassiek voorbeeld van wat sommigen als het meest verraderlijke
@@ -20675,8 +20675,8 @@ is een weggelaten eigenschap. De beste acties zijn om je programma vroeg en
 vaak te testen en zo veel mogelijk te proberen code te schrijven die
 makkelijk te begrijpen en makkelijk te wijzigen is. Probeer je daar waar
 mogelijk bewust te zijn dat wat je ook hebt geschreven, @emph{wordt}
-herschreven, zo niet snel, dan uiteindelijk. Een belangrijk principe om te
-volgen.
+herschreven, zo niet gauw, dan wel uiteindelijk. Een belangrijk principe om
+te volgen.
 
 Het is de functie @code{toon-X-as-numbered-line} die het werk nodig heeft en
 de functies @code{toon-X-as} en @code{toon-grafiek} moeten worden
@@ -20689,45 +20689,45 @@ Hier is de verbeterde @code{toon-X-as-numbered-line}:
 @smallexample
 @group
 (defun toon-X-as-numbered-line  (number-of-X-tics X-as-leading-spaces)
-   &optional horizontal-step)
+   &optional horizontale-stap)
   "Toon regel X-as getallen"
   (let ((getal X-as-label-spacing))
-        (horizontal-step (or horizontal-step 1)))
+        (horizontale-stap (or horizontale-stap 1)))
 @end group
 @group
     (insert X-as-leading-spaces)
     ;; @r{Verwijder extra inleidende spaties.}
     (delete-char
      (- (1-
-         (length (number-to-string horizontal-step)))))
+         (length (number-to-string horizontale-stap)))))
     (insert (concat
              (make-string
 @end group
 @group
               ;; @r{Voeg witte ruimte in.}
-              (-  (* symbol-width
+              (-  (* symboolbreedte
                      X-as-label-spacing)
                   (1-
                    (length
-                    (number-to-string horizontal-step)))
+                    (number-to-string horizontale-stap)))
                   2)
               ? )
              (number-to-string
-              (* getal horizontal-step))))
+              (* getal horizontale-stap))))
 @end group
 @group
     ;; @r{Invoegen resterende getallen.}
     (setq getal (+ getal X-as-label-spacing))
     (while (> number-of-X-tics 1)
       (insert (X-axis-element
-               (* getal horizontal-step)))
+               (* getal horizontale-stap)))
       (setq getal (+ getal X-as-label-spacing))
       (setq number-of-X-tics (1- number-of-X-tics)))))
 @end group
 @end smallexample
 
 @need 1500
-Wanneer je dit in Info lees, dan kun je de nieuwe versies van
+Wanneer je dit in Info leest, dan kun je de nieuwe versies van
 @code{toon-X-as} en @code{toon-grafiek} bekijken en evalueren. Wanneer je
 dit in een gedrukt boek leest, dan zie je de gewijzigde regels hier (de
 volledige tekst is te veel om af te drukken.)
@@ -20735,9 +20735,9 @@ volledige tekst is te veel om af te drukken.)
 @iftex
 @smallexample
 @group
-(defun toon-X-as (getallenlijst horizontal-step)
+(defun toon-X-as (getallenlijst horizontale-stap)
   @dots{}
-    (toon-X-as-numbered-line     tic-number leading-spaces horizontal-step))
+    (toon-X-as-numbered-line     tic-number leading-spaces horizontale-stap))
 @end group
 @end smallexample
 
@@ -20745,9 +20745,9 @@ volledige tekst is te veel om af te drukken.)
 @group
 (defun toon-grafiek
   (getallenlijst
-   &optional vertical-step horizontal-step)
+   &optional vertikale-stap horizontale-stap)
   @dots{}
-    (toon-X-as getallenlijst horizontal-step))
+    (toon-X-as getallenlijst horizontale-stap))
 @end group
 @end smallexample
 @end iftex
@@ -20755,19 +20755,19 @@ volledige tekst is te veel om af te drukken.)
 @ifnottex
 @smallexample
 @group
-(defun toon-X-as (getallenlijst horizontal-step)
+(defun toon-X-as (getallenlijst horizontale-stap)
   "Toon X axis labels op lengte van GETALLENLIJST.
-Optionally, HORIZONTAL-STEP, een positieve integer,
+Optioneel, HORIZONTALE-STAP, een positieve integer,
 specificeert hoe veel een X as label toeneemt voor
 elke kolom."
 @end group
 @group
-;; Waarde van symbol-width and volle-Y-label-breedte
+;; Waarde van symboolbreedte and volle-Y-label-breedte
 ;; worden doorgegeven door toon-grafiek.
   (let* ((leading-spaces
           (make-string volle-Y-label-breedte ? ))
-       ;; symbol-width @r{wordt verstrekt door} grafiek-body-tonen
-       (tic-width (* symbol-width X-as-label-spacing))
+       ;; symboolbreedte @r{wordt verstrekt door} grafiek-body-tonen
+       (tic-width (* symboolbreedte X-as-label-spacing))
        (X-length (length getallenlijst))
 @end group
 @group
@@ -20775,7 +20775,7 @@ elke kolom."
         (concat
          (make-string
           ;; @r{Maak een string van spaties.}
-          (-  (* symbol-width X-as-label-spacing)
+          (-  (* symboolbreedte X-as-label-spacing)
               (length X-as-tic-symbol))
           ? )
 @end group
@@ -20793,30 +20793,30 @@ elke kolom."
      tic-number leading-spaces X-tic)
     (insert "\n")
     (toon-X-as-numbered-line
-     tic-number leading-spaces horizontal-step)))
+     tic-number leading-spaces horizontale-stap)))
 @end group
 @end smallexample
 
 @smallexample
 @group
 (defun toon-grafiek
-  (getallenlijst &optional vertical-step horizontal-step)
+  (getallenlijst &optional vertikale-stap horizontale-stap)
   "Toon gelabelde staafgrafiek van de GETALLENLIJST.
 De getallenlijst bestaat uit de Y-as waarden.
 @end group
 
 @group
-Optioneel specificeert VERTICAL-STEP, een positieve
+Optioneel specificeert VERTIKALE-STAP, een positieve
 integer, hoeveel een Y-as label toeneemt voor elke
 regel. Bijvoorbeeld een stap van 5 betekent dat
 elke rij vijf eenheden is.
 @end group
 
 @group
-Optioneel specificeert HORIZONTAL-STEP, een
+Optioneel specificeert HORIZONTALE-STAP, een
 positieve integer, hoeveel een X as label toeneemt
 voor elke kolom.
-  (let* ((symbol-width (length grafiek-wit))
+  (let* ((symboolbreedte (length grafiek-wit))
          ;; @code{hoogte} @r{is zowel het grootste getal}
          ;; @r{en het getal met de meeste cijfers.}
          (hoogte (apply 'max getallenlijst))
@@ -20830,19 +20830,19 @@ voor elke kolom.
                Y-as-label-spacing)))
 @end group
 @group
-         (vertical-step (or vertical-step 1))
+         (vertikale-stap (or vertikale-stap 1))
          (volle-Y-label-breedte          (length
            (concat
             (number-to-string
-             (* height-of-top-line vertical-step))
+             (* height-of-top-line vertikale-stap))
             Y-ass-tic))))
 @end group
 @group
     (toon-Y-as
-     height-of-top-line volle-Y-label-breedte vertical-step)
+     height-of-top-line volle-Y-label-breedte vertikale-stap)
     (grafiek-body-tonen
-        getallenlijst height-of-top-line symbol-width)
-    (print-X-axis numbers-list horizontal-step)))
+        getallenlijst height-of-top-line symboolbreedte)
+    (print-X-axis numbers-list horizontale-stap)))
 @end group
 @end smallexample
 @end ifnottex
@@ -21078,18 +21078,18 @@ De strings zijn hetzij grafiek-wit dan wel grafiek-symbool."
 @smallexample
 @group
 (defun toon-Y-as
-  (hoogte volle-Y-label-breedte &optional vertical-step)
+  (hoogte volle-Y-label-breedte &optional vertikale-stap)
   "Voeg  Y as in bij HOOGTE en VOLLE-Y-LABEL-BREEDTE.
 Hoogte moet de  maximum hoogte van de grafiek zijn.
 Volle breedte is de breedte van het hoogste label element.
-Toon optioneel overeenkomstig met VERTICAL-STEP."
+Toon optioneel overeenkomstig met VERTIKALE-STAP."
 @end group
 @group
 ;; Waarde van hoogte en volle-y-label-breedte
 ;; worden doorgegeven door 'toon-grafiek'.
   (let ((start (point)))
     (insert-rectangle
-     (Y-as-kolom hoogte volle-y-label-breedte vertical-step))
+     (Y-as-kolom hoogte volle-y-label-breedte vertikale-stap))
 @end group
 @group
     ;; @r{Zet point klaar voor invoegen grafiek.}
@@ -21111,7 +21111,7 @@ Toon optioneel overeenkomstig met VERTICAL-STEP."
     ;; @r{Voeg tweede merkteken op juiste plaats in.}
     (insert (concat
              (make-string
-              (-  (* symbol-width X-as-label-spacing)
+              (-  (* symboolbreedte X-as-label-spacing)
                   ;; @r{Voeg witte ruimte in naar volgende merkteken.}
                   (* 2 (length X-as-tic-symbol)))
               ? )
@@ -21130,7 +21130,7 @@ Toon optioneel overeenkomstig met VERTICAL-STEP."
 (defun X-as-element (getal)
   "Construeer een genummerd X-as element."
   (let ((leading-spaces
-         (-  (* symbol-width X-as-label-spacing)
+         (-  (* symboolbreedte X-as-label-spacing)
              (length (number-to-string getal)))))
     (concat (make-string leading-spaces ? )
             (number-to-string getal))))
@@ -21167,18 +21167,18 @@ SYMBOOL-BREEDTE is getal van elke kolom."
 @smallexample
 @group
 (defun Y-axis-column
-  (hoogte labelbreedte &optional vertical-step)
+  (hoogte labelbreedte &optional vertikale-stap)
   "Construeer lijst van labels voor Y as.
 HOOGTE is maximum hoogte van grafiek.
 LABELBREEDTE is maximum breedte van label.
 @end group
 @group
-VERTICAL-STEP, een optie, is een positieve integer
+VERTIKALE-STAP, een optie, is een positieve integer
 die specificeert hoeveel een Y as label toeneemt
 op elke regel.  Bijvoorbeeld een stap van 5 betekent
 dat elke regel vijf eenheden van de grafiek is."
   (let (Y-as
-        (getal-per-regel (or vertical-step 1)))
+        (getal-per-regel (or vertikale-stap 1)))
 @end group
 @group
     (while (> hoogte 1)
@@ -21188,22 +21188,22 @@ dat elke regel vijf eenheden van de grafiek is."
                 (cons
                  (Y-as-element
                   (* hoogte getal-per-regel)
-                  width-of-label)
+                  breedte-van-label)
                  Y-as))
 @end group
 @group
         ;; @r{Anders, voeg spaties in.}
         (setq Y-as
               (cons
-               (make-string width-of-label ? )
+               (make-string breedte-van-label ? )
                Y-as)))
       (setq hoogte (1- hoogte)))
 @end group
 @group
     ;; @r{Invoegen basis regel.}
     (setq Y-as (cons (Y-as-element
-                        (or vertical-step 1)
-                        width-of-label)
+                        (or vertikale-stap 1)
+                        breedte-van-label)
                        Y-as))
     (nreverse Y-as)))
 @end group
@@ -21212,29 +21212,29 @@ dat elke regel vijf eenheden van de grafiek is."
 @smallexample
 @group
 (defun toon-X-as-numbered-line  (number-of-X-tics X-as-leading-spaces)
-   &optional horizontal-step)
+   &optional horizontale-stap)
   "Toon regel X-as getallen"
   (let ((getal X-as-label-spacing))
-        (horizontal-step (or horizontal-step 1)))
+        (horizontale-stap (or horizontale-stap 1)))
 @end group
 @group
     (insert X-as-leading-spaces)
     ;; getal uitlijnen
-    (delete-char (- (1- (length (number-to-string horizontal-step)))))
+    (delete-char (- (1- (length (number-to-string horizontale-stap)))))
     (insert (concat
              (make-string
               ;; @r{Voeg witte ruimte in tot volgende getal.}
-              (-  (* symbol-width X-as-label-spacing)
-                  (1- (length (number-to-string horizontal-step)))
+              (-  (* symboolbreedte X-as-label-spacing)
+                  (1- (length (number-to-string horizontale-stap)))
                   2)
               ? )
-             (number-to-string (* number horizontal-step))))
+             (number-to-string (* number horizontale-stap))))
 @end group
 @group
     ;; @r{Resterende getallen invoegen.}
     (setq getal (+ getal X-as-label-spacing))
     (while (> number-of-X-tics 1)
-      (insert (X-as-element (* getal horizontal-step)))
+      (insert (X-as-element (* getal horizontale-stap)))
       (setq getal (+ getal X-as-label-spacing))
       (setq number-of-X-tics (1- number-of-X-tics)))))
 @end group
@@ -21242,9 +21242,9 @@ dat elke regel vijf eenheden van de grafiek is."
 
 @smallexample
 @group
-(defun toon-X-as (getallenlijst horizontal-step)
+(defun toon-X-as (getallenlijst horizontale-stap)
   "Toon X axis labels op lengte van GETALLENLIJST.
-Optionally, HORIZONTAL-STEP, een positieve integer,
+Optioneel, HORIZONTALE-STAP, een positieve integer,
 specificeert hoe veel een X as label toeneemt voor
 elke kolom."
 @end group
@@ -21262,7 +21262,7 @@ elke kolom."
         (concat
          (make-string
           ;; @r{Maak een string van spaties.}
-          (-  (* symbol-width X-as-label-spacing)
+          (-  (* symboolbreedte X-as-label-spacing)
               (length X-as-tic-symbol))
           ? )
 @end group
@@ -21280,7 +21280,7 @@ elke kolom."
      tic-number leading-spaces X-tic)
     (insert "\n")
     (toon-X-as-numbered-line
-     tic-number leading-spaces horizontal-step)))
+     tic-number leading-spaces horizontale-stap)))
 @end group
 @end smallexample
 
@@ -21295,23 +21295,23 @@ elke kolom."
 @smallexample
 @group
 (defun toon-grafiek
-  (getallenlijst &optional vertical-step horizontal-step)
+  (getallenlijst &optional vertikale-stap horizontale-stap)
   "Toon gelabelde staafgrafiek van de GETALLENLIJST.
 De getallenlijst bestaat uit de Y-as waarden.
 @end group
 
 @group
-Optioneel specificeert VERTICAL-STEP, een positieve
+Optioneel specificeert VERTIKALE-STAP, een positieve
 integer, hoeveel een Y-as label toeneemt voor elke
 regel. Bijvoorbeeld een stap van 5 betekent dat
 elke rij vijf eenheden is.
 @end group
 
 @group
-Optioneel specificeert HORIZONTAL-STEP, een
+Optioneel specificeert HORIZONTALE-STAP, een
 positieve integer, hoeveel een X as label toeneemt
 voor elke kolom.
-  (let* ((symbol-width (length grafiek-wit))
+  (let* ((symboolbreedte (length grafiek-wit))
          ;; @code{hoogte} @r{is zowel het grootste getal}
          ;; @r{en het getal met de meeste cijfers.}
          (hoogte (apply 'max getallenlijst))
@@ -21325,20 +21325,20 @@ voor elke kolom.
                Y-as-label-spacing)))
 @end group
 @group
-         (vertical-step (or vertical-step 1))
+         (vertikale-stap (or vertikale-stap 1))
          (volle-Y-label-breedte          (length
            (concat
             (number-to-string
-             (* height-of-top-line vertical-step))
+             (* height-of-top-line vertikale-stap))
             Y-ass-tic))))
 @end group
 @group
 
     (toon-Y-as
-     height-of-top-line volle-Y-label-breedte vertical-step)
+     height-of-top-line volle-Y-label-breedte vertikale-stap)
     (grafiek-body-tonen
-        getallenlijst height-of-top-line symbol-width)
-    (print-X-axis numbers-list horizontal-step)))
+        getallenlijst height-of-top-line symboolbreedte)
+    (print-X-axis numbers-list horizontale-stap)))
 @end group
 @end smallexample
 @c qqq

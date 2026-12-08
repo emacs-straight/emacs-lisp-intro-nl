@@ -228,7 +228,7 @@
 @appsubsecentry{Construeer een Y-as element}{C.2.2}{Y-as element}{247}
 @appsubsecentry{De Y-as kolom maken}{C.2.3}{Y-axis-column}{249}
 @appsubsecentry{De Niet Geheel Finale Versie van @code {toon-Y-as}}{C.2.4}{toon-Y-as enalaatste}{250}
-@appsecentry{De @code {print-X-as} functie}{C.3}{print-X-axis}{251}
+@appsecentry{De @code {toon-X-as} functie}{C.3}{print-X-axis}{251}
 @appsubsecentry{X-as merktekens}{C.3.1}{X-as merktekens}{251}
 @appsecentry{De gehele grafiek tonen}{C.4}{De gehele grafiek afdrukken}{255}
 @appsubsecentry{@code {toon-grafiek} testen}{C.4.1}{Test print-graph}{257}

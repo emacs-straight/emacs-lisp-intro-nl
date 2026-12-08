@@ -692,7 +692,7 @@ De ‘print-Y-axis’ functie
 * Y-axis-column::            Een lijst van y-as labels genereren.
 * toon-Y-as enalaatste::     Nog niet finale versie
 
-De ‘print-X-as’ functie
+De ‘toon-X-as’ functie
 
 
 
@@ -15895,7 +15895,7 @@ berekenen.
 in de nieuwe ‘let’ voor ‘toon-grafiek’.
 
      (let ((hoogte (apply 'max getallenlijst)) ; Eerste versie..
-           (symbol-width (length grafiek-wit)))
+           (symboolbreedte (length grafiek-wit)))
 
 Zoals we zullen zien is deze expressie niet helemaal juist.
 
@@ -16034,9 +16034,9 @@ is eenvoudige rekenkunde met functies waar we al vertrouwd mee zijn.
 Eerst deleen we de waarde van ‘hoogte’ door vijf om vast te stellen
 hoeveel keer vijf in het getal past.  Dus, vijf gaat twee keer in
 twaalf.  Wanneer we één bij dit quotiënt optellen en met vijf
-vermenigvuldigen, rijgen we de waarde van het eerstvolgende meervoud van
-vijf dat groter dan de hoogte.  Vijf gaat twee keer in twaalf.  Tel een
-bij twee op en vermenigvuldig dat met met vijf.  Het resultaat is
+vermenigvuldigen, krijgen we de waarde van het eerstvolgende meervoud
+van vijf dat groter dan de hoogte.  Vijf gaat twee keer in twaalf.  Tel
+een bij twee op en vermenigvuldig dat met met vijf.  Het resultaat is
 vijftien, wat het eerste meervoud van vijf is dat groter is dan twaalf.
 De Lisp expressie hiervoor is:
 
@@ -16056,7 +16056,7 @@ naam die ik kan bedenken voor deze variabele is ‘Y-as-label-spacing’.
 
      (if (zerop (% hoogte Y-as-label-spacing))
          hoogte
-       ;; else
+       ;; anders
        (* (1+ (/ hoogte Y-as-label-spacing))
           Y-as-label-spacing)))
 
@@ -16099,7 +16099,8 @@ Wanneer we de vertikale as tonen, willen we elke vijf regels strings
 invoegen zoals ‘5 -’ en ‘10 - ’.  Bovendien willen de getallen en
 streepjes netjes uitlijnen, dus moeten spaties aan kortere getallen
 voorafgaan.  Wanneer sommige strings uit twee cijfers bestaan, moeten de
-strings met een eencijferig beginnen met een spatie voor het getal.
+strings met een eencijferig getal beginnen met een spatie voor het
+getal.
 
    Om de lengte van het getal te bepalen wordt de functie ‘length’
 gebruikt.  Maar de functie ‘length’ werkt alleen met een string, niet
@@ -16128,8 +16129,8 @@ merkteken en de lengte van het getal op de top van de grafiek.
      (length (concat (number-to-string height) Y-as-tic)))
 
    Deze waarde wordt uitgerekend door de functie ‘print-grafiek’ in de
-varlist als ‘complete-Y-label-breedte’ en doorgegeven.  (Merk op date er
-niet aan dachten dit in de varlist op te nemen toen we die eerder
+varlist als ‘complete-Y-label-breedte’ en doorgegeven.  (Merk op dat wij
+er niet aan dachten dit in de varlist op te nemen toen we die eerder
 voorstelden.)
 
    Om een complete verticale as label te maken wordt een tic merkteken
@@ -16156,7 +16157,7 @@ topregel, die (slechts één keer) wordt berekend door ‘print-grafiek’.
           Y-as-tic)))
 
    De functie ‘Y-as-element’ plakt de inleidende spaties, voor zover die
-er zijn, het getal, als een string en het merkteken aan elkaar.
+er zijn, het getal als een string en het merkteken aan elkaar.
 
    Om uit te zoeken hoeveel inleidende spaties het label moet krijgen,
 trekt de functie de lengte van het label--de lengte van het getal plus
@@ -16181,7 +16182,7 @@ C.2.3 De Y-as kolom maken
 -------------------------
 
 De voorgaande functies leveren alle tool nodig om een functie te
-construeren die ene lijst van genummerde en blanco strings genereert om
+construeren die een lijst van genummerde en blanco strings genereert om
 in te voegen als label voor de verticale as.
 
      (defun Y-as-kolom (hoogte breedte-van-label)
@@ -16264,26 +16265,26 @@ plaatst die point op de juiste plek om de body van de grafiek te tonen.
 
   6. Druk op <RET> om de expressie te evalueren.
 
-   Emacs will print labels vertically, the top one being ‘10 - ’.  (The
-‘print-graph’ function will pass the value of ‘height-of-top-line’,
-which in this case will end up as 15, thereby getting rid of what might
-appear as a bug.)
+   Emacs toont de labels vertikaal, de bovenste is ‘10 - ’.  (De functie
+‘toon-grafiek’ geeft de waarde van ‘hoogte-van-top-line’ door, wat in
+dit geval 15 is, en op die manier dat als een bug gezien kan worden
+oplost.)
 
 
 File: emacs-lisp-intro-nl.info,  Node: print-X-axis,  Next: De gehele grafiek afdrukken,  Prev: print-Y-axis,  Up: Volledige grafiek
 
-C.3 De ‘print-X-as’ functie
-===========================
+C.3 De ‘toon-X-as’ functie
+==========================
 
-X-as labes lijken erg op Y as labes, behvale dat de merktekens boven een
+X-as labes lijken erg op Y as labes, behalve dat de merktekens boven een
 regel met getallen staan.  De labels moeten er zo uitzien:
 
          |   |    |    |
          1   5   10   15
 
    Het eerste merkteken staat onder de eerste kolom van de grafiek en
-wordt voorafgegaan door meerdere spatie.  Deze spates geven ruimte in
-rijen er boven voor de Y-as labels.  De tweede, derde ne volgende
+wordt voorafgegaan door meerdere spaties.  Deze spates geven ruimte in
+rijen er boven voor de Y-as labels.  De tweede, derde en volgende
 merktekens staan op gelijke afstand, overeenkomstig met de waarde van
 ‘X-as-label-spacing’.
 
@@ -16292,7 +16293,7 @@ meerdere spaties en eveneens gescheiden volgens de waarde van de
 variabele ‘X-as-label-spacing’.
 
    De waarde van de variabele ‘X-as-label-spacing’ zelf moet gemeten
-woorden in eenheden van ‘symbol-width’, omdat je de breedte van de
+woorden in eenheden van ‘symboolbreedte’, omdat je de breedte van de
 symbolen die je gebruikt om de grafiek te tonen zou willen aanpassen
 zonder de manier waarop de grafiek wordt gelabeld te veranderen.
 
@@ -16317,13 +16318,13 @@ aparte functie om elke regel te tonen en combineren die dan in de
    Dit is een proces in drie stappen:
 
   1. Schrijf een functie om de X-as merktekens te tonen,
-     ‘print-X-as-tic-line’.
+     ‘toon-X-as-tic-line’.
 
   2. Schrijf een functie om de X getallen te tonen,
-     ‘print-X-as-genummerd-line’.
+     ‘toon-X-as-genummerd-line’.
 
   3. Schrijf een functie die beide regels toont, de functie ‘toon-X-as’,
-     met ‘print-X-as-tic-line’ en ‘print-X-as-genummerd-line’.
+     met ‘toon-X-as-tic-line’ en ‘toon-X-as-genummerd-line’.
 
 
 File: emacs-lisp-intro-nl.info,  Node: X-as merktekens,  Prev: Overeenkomsten verschillen,  Up: print-X-axis
@@ -16369,7 +16370,7 @@ door de breedte van het merkteken symbool en de ‘X-as-label-spacing’.
      (concat
       (make-string
        ;; Maak een string spaties.
-       (-  (* symbol-width X-as-label-spacing)
+       (-  (* symboolbreedte X-as-label-spacing)
            (length X-as-tic-symbol))
        ? )
       ;; Plak spaties aan X-as-tic-symbol.
@@ -16398,7 +16399,7 @@ as:
 
      ;; merkteken-breedte
      ...
-     (* symbol-width X-axs-label-spacing)
+     (* symboolbreedte X-axs-label-spacing)
 
      ;; aantal-merktekens
      (if (zerop (% (X-length tic-width)))
@@ -16416,7 +16417,7 @@ te tonen:
          ;; Voeg tweede merkteken op juiste plaats in.
          (insert (concat
                   (make-string
-                   (-  (* symbol-width X-as-label-spacing)
+                   (-  (* symboolbreedte X-as-label-spacing)
                        ;; Voeg witte ruimte in naar volgende merkteken.
                        (* 2 (length X-as-tic-symbol)))
                    ? )
@@ -16433,7 +16434,7 @@ te tonen:
      (defun X-as-element (getal)
        "Construeer een genummerd X-as element."
        (let ((leading-spaces
-              (-  (* symbol-width X-as-label-spacing)
+              (-  (* symboolbreedte X-as-label-spacing)
                   (length (number-to-string getal)))))
          (concat (make-string leading-spaces ? )
                  (number-to-string getal))))
@@ -16450,7 +16451,7 @@ beginnend met nummer 1 onder de eerste kolom.
          (insert (concat
                   (make-string
                    ;; Voeg witte ruimte in tot het volgende getal.
-                   (-  (* symbol-width X-as-label-spacing) 2)
+                   (-  (* symboolbreedte X-as-label-spacing) 2)
                    ? )
                   (number-to-string getal)))
          ;; Voeg resterende getallen in.
@@ -16475,14 +16476,14 @@ specificeert en de twee toon-regel functies aanroept.
        "Toon X as labels voor de lengte van GETALLENLIJST."
        (let* ((leading-spaces
                (make-string volle-Y-label-breedte ? ))
-            ;; symbol-width wordt verstrekt door grafiek-body-tonen
-            (tic-width (* symbol-width X-as-label-spacing))
+            ;; symboolbreedte wordt verstrekt door grafiek-body-tonen
+            (tic-width (* symboolbreedte X-as-label-spacing))
             (X-length (length getallenlijst))
             (X-tic
              (concat
               (make-string
                ;; Maak een string van spaties.
-               (-  (* symbol-width X-as-label-spacing)
+               (-  (* symboolbreedte X-as-label-spacing)
                    (length X-as-tic-symbol))
                ? )
               ;; Concatenate spaties met tic symbol.
@@ -16505,7 +16506,7 @@ specificeert en de twee toon-regel functies aanroept.
 
           (progn
            (let ((volle-Y-label-breedte 5)
-                 (symbol-width 1))
+                 (symboolbreedte 1))
              (toon-X-as
               '(1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16))))
 
@@ -16575,17 +16576,17 @@ ziet er zo uit:
 
      ;;; Finale versie.
      (defun Y-as-kolom
-       (hoogte width-of-label &optional vertical-step)
+       (hoogte breedte-van-label &optional vertikale-stap)
        "Construeer lijst van labels voor de Y as.
      HOOGTE is maximum hoogte van de grafiek.
-     WIDTH-OF-LABEL is maximum breedte van label.
-     VERTICAL-STEP, een optie, is een positieve integer
+     BREEDTE-VAN-LABEL is maximum breedte van label.
+     VERTIKALE-STAP, een optie, is een positieve integer
      die voor elke regel specificeert hoeveel een Y-as label
      toeneemt.
      Een stap van vijf bijvoorbeeld betekent dat elke regel
      vijf eenheden van de grafiek is."
        (let (Y-as
-             (getal-per-regel (or vertical-step 1)))
+             (getal-per-regel (or vertikale-stap 1)))
          (while (> hoogte 1)
            (if (zerop (% hoogte Y-as-label-spacing))
                ;; Label invoegen.
@@ -16593,18 +16594,18 @@ ziet er zo uit:
                      (cons
                       (Y-as-element
                        (* hoogte getal-per-regel)
-                       width-of-label)
+                       breedte-van-label)
                       Y-as))
              ;; Anders, voeg spaties in.
              (setq Y-as
                    (cons
-                    (make-string width-of-label ? )
+                    (make-string breedte-van-label ? )
                     Y-as)))
            (setq hoogte (1- hoogte)))
          ;; Invoegen basis regel.
          (setq Y-as (cons (Y-as-element
-                             (or vertical-step 1)
-                             width-of-label)
+                             (or vertikale-stap 1)
+                             breedte-van-label)
                             Y-as))
          (nreverse Y-as)))
 
@@ -16613,9 +16614,9 @@ een symbool worden berekend door ‘toon-grafiek’ in de ‘let’ expressie,
 dus ‘grafiek-body-tonen’ moet worden aangepast om die te accepteren.
 
      ;;; Finale versie.
-     (defun grafiek-body-gonen (getallenlijst hoogte symboolbreedte)
+     (defun grafiek-body-tonen (getallenlijst hoogte symboolbreedte)
        "Toon een staafgrafiek of the NUMBERS-LIST.
-     The numbers-list consists of the Y-as values.
+     De getallenlijst bestaat uit de Y-as waarden.
      HOOGTE is maximum hoogte van de grafiek.
      SYMBOOLBREEDTE is getal van elke kolom."
        (let (van-positie)
@@ -16636,11 +16637,11 @@ dus ‘grafiek-body-tonen’ moet worden aangepast om die te accepteren.
 
      ;;; Finale versie.
      (defun toon-grafiek
-       (getallenlijst &optional vertical-step)
+       (getallenlijst &optional vertikale-stap)
        "Toon gelabelde staafgrafiek van de GETALLENLIJST.
      De getallenlijst bestaat uit de Y-as waarden.
 
-     Optioneel speficieert VERTICAL-STEP, een positieve
+     Optioneel speficieert VERTIKALE-STAP, een positieve
       integer, hoe veel een Y as label toeneemt bij elke
      regel.  Een stap van 5 bijvoorbeeld betekent dat
      elke rij vijf eenheden is."
@@ -16654,18 +16655,18 @@ dus ‘grafiek-body-tonen’ moet worden aangepast om die te accepteren.
                  ;; else
                  (* (1+ (/ hoogte Y-as-label-spacing))
                     Y-as-label-spacing)))
-              (vertical-step (or vertical-step 1))
+              (vertikale-stap (or vertikale-stap 1))
               (volle-Y-label-breedte          (length
                 (concat
                  (number-to-string
-                  (* hoogte-van-top-line vertical-step))
+                  (* hoogte-van-top-line vertikale-stap))
                  Y-as-tic))))
 
          (toon-Y-as
-          hoogte-van-top-line volle-Y-label-breedte vertical-step)
-         (grafiek-body-tonen
-          getallenlijst hoogte-van-top-line symboolbreedte)
-         (print-X-as getallenlijst)))
+          hoogte-van-top-line volle-Y-label-breedte vertikale-stap)
+         (graph-body-print
+          numbers-list height-of-top-line symbol-width)
+         (print-X-axis numbers-list)))
 
 
 File: emacs-lisp-intro-nl.info,  Node: Test print-graph,  Next: Woorden in defuns grafisch weergeven,  Prev: De finale versie,  Up: De gehele grafiek afdrukken
@@ -16708,7 +16709,7 @@ getallen:
           |   |    |    |
           1   5   10   15
 
-   Anderzijds, als je ‘toon-grafiek’ een ‘vertical-step’ waarde van 2
+   Anderzijds, als je ‘toon-grafiek’ een ‘vertikale-stap’ waarde van 2
 doorgeeft, door deze expressie te evalueren:
 
      (toon-grafiek '(3 2 5 6 7 5 3 4 6 4 3 2 1) 2)
@@ -16773,8 +16774,8 @@ Evalueer het volgende:
               top-of-ranges))
 
 Op mijn oude machine duurde dit ongeveer een uur.  Het ging door 303
-Lisp bestanden in mijn installatie van Emacs versie 19.23.  Na al daar
-rekenen, de ‘lijst-voor-grafiek’ had deze waarde:
+Lisp bestanden in mijn installatie van Emacs versie 19.23.  Na al dat
+rekenen had de ‘lijst-voor-grafiek’ deze waarde:
 
      (537 1027 955 785 594 483 349 292 224 199 166 120 116 99
      90 80 67 48 52 45 41 33 28 26 25 20 12 28 11 13 220)
@@ -16924,9 +16925,9 @@ C.4.5 Weer een bug ... meest verraderlijk
 -----------------------------------------
 
 Ik zei "bijna klaar om te tonen"!  Natuurlijk is er een bug in de
-functie ‘toon-grafiek’ ... Het heeft een optie ‘vertical-step’ maar geen
-optie ‘horizontal-step’.  De ‘top-of-range’ schaal gaat van 10 tot 300
-in stappen van tien.  Maar de functie ‘toon-grafiek’ toont alleen
+functie ‘toon-grafiek’ ... Het heeft een optie ‘vertikale-stap’ maar
+geen optie ‘horizontale-stap’.  De ‘top-of-range’ schaal gaat van 10 tot
+300 in stappen van tien.  Maar de functie ‘toon-grafiek’ toont alleen
 stappen van 1.
 
    Dit is een klassiek voorbeeld van wat sommigen als het meest
@@ -16936,7 +16937,7 @@ niet in de code zit.  Het is een weggelaten eigenschap.  De beste acties
 zijn om je programma vroeg en vaak te testen en zo veel mogelijk te
 proberen code te schrijven die makkelijk te begrijpen en makkelijk te
 wijzigen is.  Probeer je daar waar mogelijk bewust te zijn dat wat je
-ook hebt geschreven, _wordt_ herschreven, zo niet snel, dan
+ook hebt geschreven, _wordt_ herschreven, zo niet gauw, dan wel
 uiteindelijk.  Een belangrijk principe om te volgen.
 
    Het is de functie ‘toon-X-as-numbered-line’ die het werk nodig heeft
@@ -16947,57 +16948,57 @@ horen uitgelijnd onder de merktekens.  Dat vergt wat nadenken.
    Hier is de verbeterde ‘toon-X-as-numbered-line’:
 
      (defun toon-X-as-numbered-line  (number-of-X-tics X-as-leading-spaces)
-        &optional horizontal-step)
+        &optional horizontale-stap)
        "Toon regel X-as getallen"
        (let ((getal X-as-label-spacing))
-             (horizontal-step (or horizontal-step 1)))
+             (horizontale-stap (or horizontale-stap 1)))
          (insert X-as-leading-spaces)
          ;; Verwijder extra inleidende spaties.
          (delete-char
           (- (1-
-              (length (number-to-string horizontal-step)))))
+              (length (number-to-string horizontale-stap)))))
          (insert (concat
                   (make-string
                    ;; Voeg witte ruimte in.
-                   (-  (* symbol-width
+                   (-  (* symboolbreedte
                           X-as-label-spacing)
                        (1-
                         (length
-                         (number-to-string horizontal-step)))
+                         (number-to-string horizontale-stap)))
                        2)
                    ? )
                   (number-to-string
-                   (* getal horizontal-step))))
+                   (* getal horizontale-stap))))
          ;; Invoegen resterende getallen.
          (setq getal (+ getal X-as-label-spacing))
          (while (> number-of-X-tics 1)
            (insert (X-axis-element
-                    (* getal horizontal-step)))
+                    (* getal horizontale-stap)))
            (setq getal (+ getal X-as-label-spacing))
            (setq number-of-X-tics (1- number-of-X-tics)))))
 
-   Wanneer je dit in Info lees, dan kun je de nieuwe versies van
+   Wanneer je dit in Info leest, dan kun je de nieuwe versies van
 ‘toon-X-as’ en ‘toon-grafiek’ bekijken en evalueren.  Wanneer je dit in
 een gedrukt boek leest, dan zie je de gewijzigde regels hier (de
 volledige tekst is te veel om af te drukken.)
 
-     (defun toon-X-as (getallenlijst horizontal-step)
+     (defun toon-X-as (getallenlijst horizontale-stap)
        "Toon X axis labels op lengte van GETALLENLIJST.
-     Optionally, HORIZONTAL-STEP, een positieve integer,
+     Optioneel, HORIZONTALE-STAP, een positieve integer,
      specificeert hoe veel een X as label toeneemt voor
      elke kolom."
-     ;; Waarde van symbol-width and volle-Y-label-breedte
+     ;; Waarde van symboolbreedte and volle-Y-label-breedte
      ;; worden doorgegeven door toon-grafiek.
        (let* ((leading-spaces
                (make-string volle-Y-label-breedte ? ))
-            ;; symbol-width wordt verstrekt door grafiek-body-tonen
-            (tic-width (* symbol-width X-as-label-spacing))
+            ;; symboolbreedte wordt verstrekt door grafiek-body-tonen
+            (tic-width (* symboolbreedte X-as-label-spacing))
             (X-length (length getallenlijst))
             (X-tic
              (concat
               (make-string
                ;; Maak een string van spaties.
-               (-  (* symbol-width X-as-label-spacing)
+               (-  (* symboolbreedte X-as-label-spacing)
                    (length X-as-tic-symbol))
                ? )
               ;; Concatenate spaties met merkteken symbol.
@@ -17011,22 +17012,22 @@ volledige tekst is te veel om af te drukken.)
           tic-number leading-spaces X-tic)
          (insert "\n")
          (toon-X-as-numbered-line
-          tic-number leading-spaces horizontal-step)))
+          tic-number leading-spaces horizontale-stap)))
 
      (defun toon-grafiek
-       (getallenlijst &optional vertical-step horizontal-step)
+       (getallenlijst &optional vertikale-stap horizontale-stap)
        "Toon gelabelde staafgrafiek van de GETALLENLIJST.
      De getallenlijst bestaat uit de Y-as waarden.
 
-     Optioneel specificeert VERTICAL-STEP, een positieve
+     Optioneel specificeert VERTIKALE-STAP, een positieve
      integer, hoeveel een Y-as label toeneemt voor elke
      regel. Bijvoorbeeld een stap van 5 betekent dat
      elke rij vijf eenheden is.
 
-     Optioneel specificeert HORIZONTAL-STEP, een
+     Optioneel specificeert HORIZONTALE-STAP, een
      positieve integer, hoeveel een X as label toeneemt
      voor elke kolom.
-       (let* ((symbol-width (length grafiek-wit))
+       (let* ((symboolbreedte (length grafiek-wit))
               ;; hoogte is zowel het grootste getal
               ;; en het getal met de meeste cijfers.
               (hoogte (apply 'max getallenlijst))
@@ -17036,17 +17037,17 @@ volledige tekst is te veel om af te drukken.)
                  ;; else
                  (* (1+ (/ hoogte Y-as-label-spacing))
                     Y-as-label-spacing)))
-              (vertical-step (or vertical-step 1))
+              (vertikale-stap (or vertikale-stap 1))
               (volle-Y-label-breedte          (length
                 (concat
                  (number-to-string
-                  (* height-of-top-line vertical-step))
+                  (* height-of-top-line vertikale-stap))
                  Y-ass-tic))))
          (toon-Y-as
-          height-of-top-line volle-Y-label-breedte vertical-step)
+          height-of-top-line volle-Y-label-breedte vertikale-stap)
          (grafiek-body-tonen
-             getallenlijst height-of-top-line symbol-width)
-         (print-X-axis numbers-list horizontal-step)))
+             getallenlijst height-of-top-line symboolbreedte)
+         (print-X-axis numbers-list horizontale-stap)))
 
 
 File: emacs-lisp-intro-nl.info,  Node: Finale afgedrukte grafiek,  Prev: Een andere bug,  Up: De gehele grafiek afdrukken
@@ -18008,7 +18009,7 @@ Index
                                                               (line  12)
 * Macro, lisp:                           Lisp macro.          (line   6)
 * Mail aliases:                          Mail aliasen.        (line  14)
-* make-string:                           Y-as element.        (line  73)
+* make-string:                           Y-as element.        (line  74)
 * mapcar:                                mapcar.              (line   6)
 * mark:                                  save-excursion.      (line   6)
 * mark-whole-buffer:                     mark-whole-buffer.   (line   6)
@@ -18033,7 +18034,7 @@ Index
 * nthcdr:                                nthcdr.              (line   6)
 * nthcdr <1>:                            copy-region-as-kill. (line   6)
 * nthcdr, voorbeeld:                     kill-new functie.    (line 149)
-* number-to-string:                      Y-as element.        (line  12)
+* number-to-string:                      Y-as element.        (line  13)
 * occur:                                 Key bindings.        (line  55)
 * Onderdelen van een recursieve definitie: Recursive definitie onderdelen.
                                                               (line   6)
@@ -18231,7 +18232,7 @@ Index
 * Y-as tonen:                            print-Y-axis.        (line   6)
 * Y-as-kolom finale versie:              De finale versie.    (line  17)
 * Y-as-label-spacing:                    Bereken het restant. (line  79)
-* Y-as-tic:                              Y-as element.        (line  30)
+* Y-as-tic:                              Y-as element.        (line  31)
 * Y-axis-column:                         Y-axis-column.       (line  10)
 * yank:                                  Yanking.             (line   6)
 * yank <1>:                              yank.                (line   6)
@@ -18269,321 +18270,321 @@ Over de auteur
 
 Tag Table:
 Node: Top1632
-Node: Voorwoord24335
-Node: Waarom25801
-Node: Over het lezen van deze tekst26480
-Node: Doelgroep28820
-Node: Geschiedenis van Lisp31823
-Node: Opmerking voor beginners32727
-Node: Dank35471
-Node: Lijsten verwerken36066
-Ref: Lijsten verwerken-Footnote-137522
-Node: Lisp lijsten37678
-Node: Getallen lijsten38608
-Node: Lisp atomen39775
-Node: Witte ruimte in lijsten43690
-Node: Typen van lijsten45048
-Node: Draai een programma46271
-Ref: Draai een programma-Footnote-148826
-Node: Fouten maken48970
-Node: Namen en definities54368
-Node: Lisp interpreter56337
-Node: Complicaties57561
-Node: Byte compiling59813
-Node: Evaluatie60942
-Node: Hoe de interpreter werkt61569
-Node: Geneste lijsten evalueren62942
-Node: Variabelen65630
-Node: fill-column voorbeeld67247
-Node: Void functie68934
-Node: Void variabele70315
-Node: Argumenten72343
-Ref: Argumenten-Footnote-174149
-Node: Data typen75021
-Node: Argumenten als variabele of als lijst77258
-Node: Variabel aantal argumenten78999
-Node: Verkeerde type argument79895
-Ref: Verkeerde type argument-Footnote-183803
-Node: message83878
-Ref: message-Footnote-188100
-Node: setq88305
-Node: Setq gebruiken89030
-Node: Tellen92264
-Node: Samenvatting94326
-Node: Foutmelding oefeningen96330
-Node: Oefenen van evaluatie96886
-Node: Hoe te evalueren98113
-Node: Buffernamen99706
-Node: Buffers pakken105774
-Ref: Buffers pakken-Footnote-1108462
-Node: Van buffer verwisselen108712
-Ref: Van buffer verwisselen-Footnote-1112301
-Ref: Van buffer verwisselen-Footnote-2112643
-Node: Buffer grootte en lokatie113397
-Node: Evaluatie oefening115611
-Node: Defuns schrijven115895
-Node: Primitieve functies117188
-Node: defun118423
-Node: Installeer125287
-Node: Effect van installatie126724
-Node: Een defun wijzigen127651
-Node: Interactief129538
-Node: Interactieve vermenigvuldig-met-zeven130721
-Node: vermenigvuldig-met-zeven in detail132851
-Node: Interactieve opties135704
-Node: Permanent installeren139061
-Node: let141574
-Node: Voorkom verwarring143166
-Ref: Voorkom verwarring-Footnote-1145431
-Node: Delen van een let expressie145575
-Node: Voorbeeld let expressie147290
-Ref: Voorbeeld let expressie-Footnote-1149112
-Node: Niet-geïnitialiseerde let variabelen149367
-Node: Hoe let variabelen bindt151141
-Node: Lexical en dynamische binding verschillen152479
-Node: Lexical vs dynamische binding voorbeeld154396
-Node: if156467
-Node: if in meer detail157413
-Node: type-dier in detail160227
-Node: else162877
-Node: Waar en onwaarheid165839
-Node: nil uitgelegd166848
-Node: save-excursion169045
-Node: Point en mark169821
-Node: Template voor save-excursion172932
-Node: Terugblik174220
-Node: defun oefeningen182263
-Node: Buffer rondleiding182736
-Node: Meer vinden183910
-Ref: Meer vinden-Footnote-1186926
-Node: versimpelde-beginning-of-buffer187143
-Node: mark-whole-buffer191647
-Node: mark-whole-buffer overzicht192521
-Node: Body van mark-whole-buffer193893
-Node: append-to-buffer196958
-Node: append-to-buffer overzicht197685
-Node: append interactief200487
-Node: append-to-buffer body203064
-Node: append save-excursion205256
-Ref: let* geïntroduceerd207053
-Node: Buffer gerelateerde terugblik210742
-Node: Buffer oefeningen213145
-Node: Meer complex213670
-Node: copy-to-buffer214781
-Ref: copy-to-buffer-Footnote-1217661
-Node: insert-buffer217881
-Node: insert-buffer code219340
-Node: insert-buffer interactief220349
-Node: Read-only buffer220899
-Node: b for interactief221543
-Node: insert-buffer body222671
-Node: if en or223893
-Node: Voeg or in227047
-Node: Voeg let in229394
-Node: Nieuwe insert-buffer233251
-Node: beginning-of-buffer234472
-Node: Optionele argumenten236122
-Node: beginning-of-buffer opt arg239765
-Node: Ontrafelen beginning-of-buffer240787
-Node: In geval van een groot buffer242141
-Node: In geval van een klein buffer244786
-Node: beginning-of-buffer compleet246564
-Node: Tweede buffer gerelateerde terugblik249608
-Node: optionele oefening251573
-Node: Versmallen en verbreden252097
-Node: Voordelen van versmallen252803
-Node: save-restriction254784
-Node: what-line256905
-Node: versmal oefening261356
-Node: car cdr en cons262404
-Node: Vreemde namen263590
-Node: car en cdr264312
-Node: cons269055
-Node: Bouw een lijst270147
-Ref: Bouw een lijst-Footnote-1271774
-Node: length271980
-Node: nthcdr273591
-Node: nth276700
-Node: setcar278216
-Node: setcdr281196
-Node: cons oefening282869
-Node: Knippen en opslaan van tekst283288
-Node: Tekst opslaan284703
-Node: zap-to-char286823
-Node: Complete zap-to-char287435
-Node: zap-to-char interactief289801
-Node: zap-to-char body291387
-Node: search-forward292936
-Node: progn296097
-Node: Samenvatting zap-to-char297912
-Node: kill-region299068
-Node: Complete kill-region300066
-Node: condition-case304478
-Node: Lisp macro307049
-Node: copy-region-as-kill309682
-Node: Complete copy-region-as-kill310625
-Node: copy-region-as-kill body313496
-Node: last-command en this-command314637
-Node: kill-append functie316975
-Node: kill-new functie321249
-Node: Uitwijding naar C332223
-Node: defvar337757
-Node: Inzien huidige variabele waarde339634
-Node: defvar en asterisk341596
-Node: cons en search-fwd terugblik343650
-Node: zoek oefening346829
-Node: Implementatie van lijsten347632
-Node: Lijsten uitgetekend348868
-Node: Symbolen als ladekast355404
-Node: Lijst oefening357458
-Node: Yanking357824
-Node: Killring overzicht359220
-Node: kill-ring-yank-pointer361032
-Node: yank nthcdr oefeningen363562
-Node: Loops en recursie364307
-Ref: Loops en recursie-Footnote-1365504
-Node: while366025
-Node: Looping met while367457
-Node: Loop voorbeeld369396
-Node: print-elements-of-list373096
-Node: Incrementele loop375683
-Node: Incrementele loop details376315
-Node: Incrementeel voorbeeld377788
-Node: Inc voorbeeld onderdelen380364
-Node: inc voorbeeld samengesteld384501
-Node: Decrementele loop388103
-Node: Decrementeel voorbeeld389575
-Node: Dec voorbeeld onderdelen391166
-Node: Dec voorbeeld samengesteld393254
-Node: dolist dotimes395530
-Node: dolist396362
-Node: dotimes399540
-Node: Recursie401088
-Node: Robots bouwen402300
-Node: Recursive definitie onderdelen404105
-Node: Recursie met lijst406753
-Node: Recursieve driehoek functie410422
-Node: Recursief voorbeeld arg van 1 of 2411800
-Node: Recursief voorbeeld arg van 3 of 4414066
-Node: Recursie met cond417270
-Node: Recursieve patronen419714
-Node: Elke420213
-Node: Accumuleren422792
-Node: Bewaar424172
-Node: Geen uitstel426262
-Node: Zonder uitstel oplossing428987
-Ref: Zonder uitstel oplossing-Footnote-1432949
-Ref: Zonder uitstel oplossing-Footnote-2433073
-Node: Looping oefening433596
-Node: Regexp zoeken434915
-Node: sentence-end437061
-Node: re-search-forward441110
-Node: forward-sentence443765
-Node: Complete forward-sentence444548
-Node: fwd-sentence while loops448252
-Node: fwd-sentence re-search452065
-Node: forward-paragraph454169
-Node: forward-paragraph in het kort456044
-Node: fwd-para let457602
-Node: fwd-para while464533
-Node: Regexp terugblik473389
-Node: re-search oefeningen475979
-Node: Woorden tellen476752
-Node: Waarom woorden tellen477535
-Node: tel-woorden-voorbeeld478687
-Node: Ontwerp tel-woorden-voorbeeld480060
-Node: Witte ruimte bug486800
-Node: recursive-count-words496637
-Node: Tellen voorbeeld509364
-Node: Woorden in een defun509736
-Node: Verdeel en heers511506
-Node: Woorden en symbolen512817
-Node: Syntax514970
-Node: tel-woorden-in-defun518695
-Node: Enkele defuns525369
-Node: Een bestand vinden527889
-Node: lengte-lijst-bestand530649
-Node: Enkele bestanden536247
-Node: lengths-list-many-files537053
-Node: append539980
-Node: Enkele bestanden recursief540634
-Node: De data voorbereiden543720
-Node: Data in detail te tonen544835
-Node: Sorteren545830
-Node: Bestandenlijst547686
-Ref: Bestandenlijst-Footnote-1555761
-Node: Functiedefinities tellen555951
-Node: Een grafiek voorbereiden565560
-Node: Kolommen van een grafiek566937
-Node: grafiek-body-tonen581210
-Node: recursieve-grafiek-body-tonen586007
-Node: Getoonde assen588780
-Node: Lijngrafiek oefening589597
-Node: Initialisatie van Emacs589808
-Node: Standaard configuratie591375
-Ref: Standaard configuratie-Footnote-1593501
-Node: Systeem-brede init593823
-Node: defcustom596084
-Node: Een init bestand beginnen602534
-Node: Tekst en auto-fill605065
-Ref: Tekst en auto-fill-Footnote-1609388
-Ref: Tekst en auto-fill-Footnote-2609681
-Node: Mail aliasen609991
-Node: Indent Tabs Mode610950
-Node: Key bindings611949
-Node: Keymaps617205
-Node: Bestanden laden620038
-Node: Autoload623410
-Node: Eenvoudige uitbreiding626428
-Ref: Eenvoudige uitbreiding-Footnote-1629030
-Node: X11 kleuren629319
-Ref: X11 kleuren-Footnote-1631213
-Node: Diverse631381
-Node: Mode line635741
-Node: Debuggen.641587
-Node: debug642489
-Node: debug-on-entry645789
-Node: debug-on-quit650247
-Node: edebug651300
-Node: Debuggen oefeningen655523
-Node: Conclusie657337
-Node: de-de662802
-Node: Killring665645
-Node: Wat de killring doet666442
-Node: current-kill668000
-Node: Code voor current-kill668700
-Node: current-kill begrijpen671538
-Node: Body van current-kill672375
-Node: Uitwijding over fout675697
-Node: Het element vaststellen676930
-Node: yank680688
-Node: yank-pop683953
-Node: ring bestand686533
-Node: Volledige grafiek686928
-Node: Gelabeld voorbeeld687800
-Node: print-graph varlist689859
-Node: print-Y-axis691637
-Node: toon-Y-as in detail692485
-Node: Hoogte van label693333
-Node: Bereken het restant695399
-Node: Y-as element699413
-Node: Y-axis-column703313
-Node: toon-Y-as enalaatste704872
-Node: print-X-axis706884
-Node: Overeenkomsten verschillen708225
-Node: X-as merktekens709059
-Node: De gehele grafiek afdrukken716148
-Node: De finale versie717283
-Node: Test print-graph721694
-Node: Woorden in defuns grafisch weergeven723408
-Node: lambda726189
-Node: mapcar728012
-Node: Een andere bug730170
-Node: Finale afgedrukte grafiek735828
-Node: Free Software and Free Manuals736801
-Node: GNU Free Documentation License743096
-Node: Index768278
-Node: Over de auteur807459
+Node: Voorwoord24334
+Node: Waarom25800
+Node: Over het lezen van deze tekst26479
+Node: Doelgroep28819
+Node: Geschiedenis van Lisp31822
+Node: Opmerking voor beginners32726
+Node: Dank35470
+Node: Lijsten verwerken36065
+Ref: Lijsten verwerken-Footnote-137521
+Node: Lisp lijsten37677
+Node: Getallen lijsten38607
+Node: Lisp atomen39774
+Node: Witte ruimte in lijsten43689
+Node: Typen van lijsten45047
+Node: Draai een programma46270
+Ref: Draai een programma-Footnote-148825
+Node: Fouten maken48969
+Node: Namen en definities54367
+Node: Lisp interpreter56336
+Node: Complicaties57560
+Node: Byte compiling59812
+Node: Evaluatie60941
+Node: Hoe de interpreter werkt61568
+Node: Geneste lijsten evalueren62941
+Node: Variabelen65629
+Node: fill-column voorbeeld67246
+Node: Void functie68933
+Node: Void variabele70314
+Node: Argumenten72342
+Ref: Argumenten-Footnote-174148
+Node: Data typen75020
+Node: Argumenten als variabele of als lijst77257
+Node: Variabel aantal argumenten78998
+Node: Verkeerde type argument79894
+Ref: Verkeerde type argument-Footnote-183802
+Node: message83877
+Ref: message-Footnote-188099
+Node: setq88304
+Node: Setq gebruiken89029
+Node: Tellen92263
+Node: Samenvatting94325
+Node: Foutmelding oefeningen96329
+Node: Oefenen van evaluatie96885
+Node: Hoe te evalueren98112
+Node: Buffernamen99705
+Node: Buffers pakken105773
+Ref: Buffers pakken-Footnote-1108461
+Node: Van buffer verwisselen108711
+Ref: Van buffer verwisselen-Footnote-1112300
+Ref: Van buffer verwisselen-Footnote-2112642
+Node: Buffer grootte en lokatie113396
+Node: Evaluatie oefening115610
+Node: Defuns schrijven115894
+Node: Primitieve functies117187
+Node: defun118422
+Node: Installeer125286
+Node: Effect van installatie126723
+Node: Een defun wijzigen127650
+Node: Interactief129537
+Node: Interactieve vermenigvuldig-met-zeven130720
+Node: vermenigvuldig-met-zeven in detail132850
+Node: Interactieve opties135703
+Node: Permanent installeren139060
+Node: let141573
+Node: Voorkom verwarring143165
+Ref: Voorkom verwarring-Footnote-1145430
+Node: Delen van een let expressie145574
+Node: Voorbeeld let expressie147289
+Ref: Voorbeeld let expressie-Footnote-1149111
+Node: Niet-geïnitialiseerde let variabelen149366
+Node: Hoe let variabelen bindt151140
+Node: Lexical en dynamische binding verschillen152478
+Node: Lexical vs dynamische binding voorbeeld154395
+Node: if156466
+Node: if in meer detail157412
+Node: type-dier in detail160226
+Node: else162876
+Node: Waar en onwaarheid165838
+Node: nil uitgelegd166847
+Node: save-excursion169044
+Node: Point en mark169820
+Node: Template voor save-excursion172931
+Node: Terugblik174219
+Node: defun oefeningen182262
+Node: Buffer rondleiding182735
+Node: Meer vinden183909
+Ref: Meer vinden-Footnote-1186925
+Node: versimpelde-beginning-of-buffer187142
+Node: mark-whole-buffer191646
+Node: mark-whole-buffer overzicht192520
+Node: Body van mark-whole-buffer193892
+Node: append-to-buffer196957
+Node: append-to-buffer overzicht197684
+Node: append interactief200486
+Node: append-to-buffer body203063
+Node: append save-excursion205255
+Ref: let* geïntroduceerd207052
+Node: Buffer gerelateerde terugblik210741
+Node: Buffer oefeningen213144
+Node: Meer complex213669
+Node: copy-to-buffer214780
+Ref: copy-to-buffer-Footnote-1217660
+Node: insert-buffer217880
+Node: insert-buffer code219339
+Node: insert-buffer interactief220348
+Node: Read-only buffer220898
+Node: b for interactief221542
+Node: insert-buffer body222670
+Node: if en or223892
+Node: Voeg or in227046
+Node: Voeg let in229393
+Node: Nieuwe insert-buffer233250
+Node: beginning-of-buffer234471
+Node: Optionele argumenten236121
+Node: beginning-of-buffer opt arg239764
+Node: Ontrafelen beginning-of-buffer240786
+Node: In geval van een groot buffer242140
+Node: In geval van een klein buffer244785
+Node: beginning-of-buffer compleet246563
+Node: Tweede buffer gerelateerde terugblik249607
+Node: optionele oefening251572
+Node: Versmallen en verbreden252096
+Node: Voordelen van versmallen252802
+Node: save-restriction254783
+Node: what-line256904
+Node: versmal oefening261355
+Node: car cdr en cons262403
+Node: Vreemde namen263589
+Node: car en cdr264311
+Node: cons269054
+Node: Bouw een lijst270146
+Ref: Bouw een lijst-Footnote-1271773
+Node: length271979
+Node: nthcdr273590
+Node: nth276699
+Node: setcar278215
+Node: setcdr281195
+Node: cons oefening282868
+Node: Knippen en opslaan van tekst283287
+Node: Tekst opslaan284702
+Node: zap-to-char286822
+Node: Complete zap-to-char287434
+Node: zap-to-char interactief289800
+Node: zap-to-char body291386
+Node: search-forward292935
+Node: progn296096
+Node: Samenvatting zap-to-char297911
+Node: kill-region299067
+Node: Complete kill-region300065
+Node: condition-case304477
+Node: Lisp macro307048
+Node: copy-region-as-kill309681
+Node: Complete copy-region-as-kill310624
+Node: copy-region-as-kill body313495
+Node: last-command en this-command314636
+Node: kill-append functie316974
+Node: kill-new functie321248
+Node: Uitwijding naar C332222
+Node: defvar337756
+Node: Inzien huidige variabele waarde339633
+Node: defvar en asterisk341595
+Node: cons en search-fwd terugblik343649
+Node: zoek oefening346828
+Node: Implementatie van lijsten347631
+Node: Lijsten uitgetekend348867
+Node: Symbolen als ladekast355403
+Node: Lijst oefening357457
+Node: Yanking357823
+Node: Killring overzicht359219
+Node: kill-ring-yank-pointer361031
+Node: yank nthcdr oefeningen363561
+Node: Loops en recursie364306
+Ref: Loops en recursie-Footnote-1365503
+Node: while366024
+Node: Looping met while367456
+Node: Loop voorbeeld369395
+Node: print-elements-of-list373095
+Node: Incrementele loop375682
+Node: Incrementele loop details376314
+Node: Incrementeel voorbeeld377787
+Node: Inc voorbeeld onderdelen380363
+Node: inc voorbeeld samengesteld384500
+Node: Decrementele loop388102
+Node: Decrementeel voorbeeld389574
+Node: Dec voorbeeld onderdelen391165
+Node: Dec voorbeeld samengesteld393253
+Node: dolist dotimes395529
+Node: dolist396361
+Node: dotimes399539
+Node: Recursie401087
+Node: Robots bouwen402299
+Node: Recursive definitie onderdelen404104
+Node: Recursie met lijst406752
+Node: Recursieve driehoek functie410421
+Node: Recursief voorbeeld arg van 1 of 2411799
+Node: Recursief voorbeeld arg van 3 of 4414065
+Node: Recursie met cond417269
+Node: Recursieve patronen419713
+Node: Elke420212
+Node: Accumuleren422791
+Node: Bewaar424171
+Node: Geen uitstel426261
+Node: Zonder uitstel oplossing428986
+Ref: Zonder uitstel oplossing-Footnote-1432948
+Ref: Zonder uitstel oplossing-Footnote-2433072
+Node: Looping oefening433595
+Node: Regexp zoeken434914
+Node: sentence-end437060
+Node: re-search-forward441109
+Node: forward-sentence443764
+Node: Complete forward-sentence444547
+Node: fwd-sentence while loops448251
+Node: fwd-sentence re-search452064
+Node: forward-paragraph454168
+Node: forward-paragraph in het kort456043
+Node: fwd-para let457601
+Node: fwd-para while464532
+Node: Regexp terugblik473388
+Node: re-search oefeningen475978
+Node: Woorden tellen476751
+Node: Waarom woorden tellen477534
+Node: tel-woorden-voorbeeld478686
+Node: Ontwerp tel-woorden-voorbeeld480059
+Node: Witte ruimte bug486799
+Node: recursive-count-words496636
+Node: Tellen voorbeeld509363
+Node: Woorden in een defun509735
+Node: Verdeel en heers511505
+Node: Woorden en symbolen512816
+Node: Syntax514969
+Node: tel-woorden-in-defun518694
+Node: Enkele defuns525368
+Node: Een bestand vinden527888
+Node: lengte-lijst-bestand530648
+Node: Enkele bestanden536246
+Node: lengths-list-many-files537052
+Node: append539979
+Node: Enkele bestanden recursief540633
+Node: De data voorbereiden543719
+Node: Data in detail te tonen544834
+Node: Sorteren545829
+Node: Bestandenlijst547685
+Ref: Bestandenlijst-Footnote-1555760
+Node: Functiedefinities tellen555950
+Node: Een grafiek voorbereiden565559
+Node: Kolommen van een grafiek566936
+Node: grafiek-body-tonen581209
+Node: recursieve-grafiek-body-tonen586006
+Node: Getoonde assen588779
+Node: Lijngrafiek oefening589596
+Node: Initialisatie van Emacs589807
+Node: Standaard configuratie591374
+Ref: Standaard configuratie-Footnote-1593500
+Node: Systeem-brede init593822
+Node: defcustom596083
+Node: Een init bestand beginnen602533
+Node: Tekst en auto-fill605064
+Ref: Tekst en auto-fill-Footnote-1609387
+Ref: Tekst en auto-fill-Footnote-2609680
+Node: Mail aliasen609990
+Node: Indent Tabs Mode610949
+Node: Key bindings611948
+Node: Keymaps617204
+Node: Bestanden laden620037
+Node: Autoload623409
+Node: Eenvoudige uitbreiding626427
+Ref: Eenvoudige uitbreiding-Footnote-1629029
+Node: X11 kleuren629318
+Ref: X11 kleuren-Footnote-1631212
+Node: Diverse631380
+Node: Mode line635740
+Node: Debuggen.641586
+Node: debug642488
+Node: debug-on-entry645788
+Node: debug-on-quit650246
+Node: edebug651299
+Node: Debuggen oefeningen655522
+Node: Conclusie657336
+Node: de-de662801
+Node: Killring665644
+Node: Wat de killring doet666441
+Node: current-kill667999
+Node: Code voor current-kill668699
+Node: current-kill begrijpen671537
+Node: Body van current-kill672374
+Node: Uitwijding over fout675696
+Node: Het element vaststellen676929
+Node: yank680687
+Node: yank-pop683952
+Node: ring bestand686532
+Node: Volledige grafiek686927
+Node: Gelabeld voorbeeld687799
+Node: print-graph varlist689858
+Node: print-Y-axis691638
+Node: toon-Y-as in detail692486
+Node: Hoogte van label693334
+Node: Bereken het restant695400
+Node: Y-as element699417
+Node: Y-axis-column703325
+Node: toon-Y-as enalaatste704884
+Node: print-X-axis706886
+Node: Overeenkomsten verschillen708228
+Node: X-as merktekens709058
+Node: De gehele grafiek afdrukken716165
+Node: De finale versie717300
+Node: Test print-graph721731
+Node: Woorden in defuns grafisch weergeven723446
+Node: lambda726225
+Node: mapcar728048
+Node: Een andere bug730206
+Node: Finale afgedrukte grafiek735903
+Node: Free Software and Free Manuals736876
+Node: GNU Free Documentation License743171
+Node: Index768353
+Node: Over de auteur807534
 
 End Tag Table
 
