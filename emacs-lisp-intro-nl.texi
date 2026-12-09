@@ -20320,9 +20320,9 @@ elke rij vijf eenheden is."
      hoogte-van-top-line volle-Y-label-breedte vertikale-stap)
 @end group
 @group
-    (graph-body-print
-     numbers-list height-of-top-line symbol-width)
-    (print-X-axis numbers-list)))
+    (grafiek-body-tonen
+     getallenlijst hoogte-van-top-line symboolbreedte)
+    (toon-X-as getallenlijst)))
 @end group
 @end smallexample
 
@@ -21401,6 +21401,12 @@ De grootste groep van functies bevat 10--19 woorden en symbolen elk.
 @strong{by Richard M. Stallman}
 @sp 1
 
+Opmerking van de vertaler: Onderstaande tekst is bewust niet vertaald, aangezien
+deze in meer documentatiebestanden voor komt. Eén centrale vertaling voorkomt het
+bestaan van verschillende vertalingen naast elkaar.
+
+Een vertaling is te vinden op @uref{https://www.gnu.org/philosophy/free-doc.nl.html}.
+@sp 1
 The biggest deficiency in free operating systems is not in the software---it
 is the lack of good free manuals that we can include in these systems.  Many
 of our most important programs do not come with full manuals.  Documentation
@@ -21514,6 +21520,13 @@ met een lijst van boeken die vrij beschikbaar zijn bij andere uitgevers:@*
 @appendix GNU Free Documentation License
 
 @cindex FDL, GNU Free Documentation License
+
+Opmerking van de vertaler: Onderstaande tekst is bewust niet vertaald.
+Alleen de orginele Engelse van de GNU Free Documentation License zet
+op wettige wijze uiteen wat de verspreidingsvoorwaarden zijn.
+
+Een onofficiële vertaling is te vinden op @uref{https://nl.wikisource.org/wiki/Nederlandstalige_tekst_van_de_GNU-licentie_voor_vrije_documentatie}.
+
 @include doclicense.texi
 
 @node Index

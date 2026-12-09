@@ -238,5 +238,5 @@
 @appsubsecentry{Weer een bug @dots {} meest verraderlijk}{C.4.5}{Een andere bug}{262}
 @appsubsecentry{De getoonde grafiek}{C.4.6}{Finale afgedrukte grafiek}{264}
 @appentry{Free Software and Free Manuals}{D}{Free Software and Free Manuals}{265}
-@appentry{GNU Free Documentation License}{E}{GNU Free Documentation License}{267}
-@unnchapentry{Index}{10002}{Index}{276}
+@appentry{GNU Free Documentation License}{E}{GNU Free Documentation License}{268}
+@unnchapentry{Index}{10002}{Index}{277}

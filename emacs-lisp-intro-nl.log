@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdfetex 2025.11.26)  7 DEC 2026 22:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdfetex 2025.11.26)  8 DEC 2026 22:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -758,17 +758,17 @@ ntale-stap))[]
 .@penalty 10000
 .etc.
 
-[263] Appendix D [264] [265] Appendix E [266]
+[263] Appendix D [264] [265] Appendix E [266] [267]
 texinfo.tex: doing @include of doclicense.texi
 
 
-(/home/elpa/elpa/packages/emacs-lisp-intro-nl/doclicense.texi [267] [268]
-[269] [270] [271] [272] [273] [274]) (Index) [275]
-(/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.cps [276]
-[277] [278] [279] [280]) [281] [282] ) 
+(/home/elpa/elpa/packages/emacs-lisp-intro-nl/doclicense.texi [268] [269]
+[270] [271] [272] [273] [274] [275]) (Index) [276]
+(/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.cps [277]
+[278] [279] [280] [281]) [282] [283] ) 
 Here is how much of TeX's memory you used:
- 5518 strings out of 497075
- 67982 string characters out of 6206386
+ 5519 strings out of 497075
+ 67985 string characters out of 6206386
  132031 words of memory out of 5000000
  5995 multiletter control sequences out of 15000+600000
  37169 words of font info for 128 fonts, out of 8000000 for 9000
@@ -795,10 +795,10 @@ fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/tex
 live/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
-Output written on emacs-lisp-intro-nl.pdf (298 pages, 1089271 bytes).
+Output written on emacs-lisp-intro-nl.pdf (299 pages, 1090591 bytes).
 PDF statistics:
- 3771 PDF objects out of 4296 (max. 8388607)
- 3324 compressed objects within 34 object streams
- 532 named destinations out of 1000 (max. 500000)
+ 3779 PDF objects out of 4296 (max. 8388607)
+ 3331 compressed objects within 34 object streams
+ 533 named destinations out of 1000 (max. 500000)
  2511 words of extra memory for PDF output out of 10000 (max. 10000000)
 

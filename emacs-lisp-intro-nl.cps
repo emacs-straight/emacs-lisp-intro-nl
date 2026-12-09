@@ -147,7 +147,7 @@
 \entry{Evaluatiepraktijk}{21}
 \entry{@samp {expressie} gedefinieerd}{2}
 \initial {F}
-\entry{FDL, GNU Free Documentation License}{267}
+\entry{FDL, GNU Free Documentation License}{268}
 \entry{@code {fill-column@r {, een voorbeeldvariabele}}}{10}
 \entry{@code {filter-buffer-substring}}{99}
 \entry{Formattering conventie}{59}

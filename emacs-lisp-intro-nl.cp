@@ -413,4 +413,4 @@
 \entry{mapcar}{261}{@code {mapcar}}
 \entry{Bug, meest verraderlijke type}{262}{Bug, meest verraderlijke type}
 \entry{Verraderlijk type bug}{262}{Verraderlijk type bug}
-\entry{FDL, GNU Free Documentation License}{267}{FDL, GNU Free Documentation License}
+\entry{FDL, GNU Free Documentation License}{268}{FDL, GNU Free Documentation License}

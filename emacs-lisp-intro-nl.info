@@ -16664,9 +16664,9 @@ dus ‘grafiek-body-tonen’ moet worden aangepast om die te accepteren.
 
          (toon-Y-as
           hoogte-van-top-line volle-Y-label-breedte vertikale-stap)
-         (graph-body-print
-          numbers-list height-of-top-line symbol-width)
-         (print-X-axis numbers-list)))
+         (grafiek-body-tonen
+          getallenlijst hoogte-van-top-line symboolbreedte)
+         (toon-X-as getallenlijst)))
 
 
 File: emacs-lisp-intro-nl.info,  Node: Test print-graph,  Next: Woorden in defuns grafisch weergeven,  Prev: De finale versie,  Up: De gehele grafiek afdrukken
@@ -17098,6 +17098,14 @@ Appendix D Free Software and Free Manuals
 
 *by Richard M. Stallman*
 
+   Opmerking van de vertaler: Onderstaande tekst is bewust niet
+vertaald, aangezien deze in meer documentatiebestanden voor komt.  Eén
+centrale vertaling voorkomt het bestaan van verschillende vertalingen
+naast elkaar.
+
+   Een vertaling is te vinden op
+<https://www.gnu.org/philosophy/free-doc.nl.html>.
+
    The biggest deficiency in free operating systems is not in the
 software--it is the lack of good free manuals that we can include in
 these systems.  Many of our most important programs do not come with
@@ -17216,6 +17224,13 @@ File: emacs-lisp-intro-nl.info,  Node: GNU Free Documentation License,  Next: In
 
 Appendix E GNU Free Documentation License
 *****************************************
+
+Opmerking van de vertaler: Onderstaande tekst is bewust niet vertaald.
+Alleen de orginele Engelse van de GNU Free Documentation License zet op
+wettige wijze uiteen wat de verspreidingsvoorwaarden zijn.
+
+   Een onofficiële vertaling is te vinden op
+<https://nl.wikisource.org/wiki/Nederlandstalige_tekst_van_de_GNU-licentie_voor_vrije_documentatie>.
 
                      Version 1.3, 3 November 2008
 
@@ -18575,16 +18590,16 @@ Node: Overeenkomsten verschillen708228
 Node: X-as merktekens709058
 Node: De gehele grafiek afdrukken716165
 Node: De finale versie717300
-Node: Test print-graph721731
-Node: Woorden in defuns grafisch weergeven723446
-Node: lambda726225
-Node: mapcar728048
-Node: Een andere bug730206
-Node: Finale afgedrukte grafiek735903
-Node: Free Software and Free Manuals736876
-Node: GNU Free Documentation License743171
-Node: Index768353
-Node: Over de auteur807534
+Node: Test print-graph721735
+Node: Woorden in defuns grafisch weergeven723450
+Node: lambda726229
+Node: mapcar728052
+Node: Een andere bug730210
+Node: Finale afgedrukte grafiek735907
+Node: Free Software and Free Manuals736880
+Node: GNU Free Documentation License743481
+Node: Index769014
+Node: Over de auteur808195
 
 End Tag Table
 
