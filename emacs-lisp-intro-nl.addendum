@@ -1,3 +1,0 @@
-PO4A-HEADER: position=^@setfilename; mode=after; beginboundary=^@finalout
-@documentencoding UTF-8
-@set TEL-WOORDEN tel-woorden-voorbeeld

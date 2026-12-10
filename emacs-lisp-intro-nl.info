@@ -5,7 +5,7 @@ Dit is ‘Een introductie in Programmeren in Emacs Lisp’, voor mensen die
 geen programmeur zijn.
 
 
-   Gedistribueerd met Emacs versie {Geen waarde voor 'EMACSVER'}.
+   Gesynchroniseerd met Emacs versie 32.0.
 
    Copyright © 1990-1995, 1997, 2001-2026 Free Software Foundation, Inc.
 
@@ -49,7 +49,7 @@ Dit is ‘Een introductie in Programmeren in Emacs Lisp’, voor mensen die
 geen programmeur zijn.
 
 
-   Gedistribueerd met Emacs versie {Geen waarde voor 'EMACSVER'}.
+   Gesynchroniseerd met Emacs versie 32.0.
 
    Copyright © 1990-1995, 1997, 2001-2026 Free Software Foundation, Inc.
 
@@ -18284,322 +18284,322 @@ Over de auteur
 
 
 Tag Table:
-Node: Top1632
-Node: Voorwoord24334
-Node: Waarom25800
-Node: Over het lezen van deze tekst26479
-Node: Doelgroep28819
-Node: Geschiedenis van Lisp31822
-Node: Opmerking voor beginners32726
-Node: Dank35470
-Node: Lijsten verwerken36065
-Ref: Lijsten verwerken-Footnote-137521
-Node: Lisp lijsten37677
-Node: Getallen lijsten38607
-Node: Lisp atomen39774
-Node: Witte ruimte in lijsten43689
-Node: Typen van lijsten45047
-Node: Draai een programma46270
-Ref: Draai een programma-Footnote-148825
-Node: Fouten maken48969
-Node: Namen en definities54367
-Node: Lisp interpreter56336
-Node: Complicaties57560
-Node: Byte compiling59812
-Node: Evaluatie60941
-Node: Hoe de interpreter werkt61568
-Node: Geneste lijsten evalueren62941
-Node: Variabelen65629
-Node: fill-column voorbeeld67246
-Node: Void functie68933
-Node: Void variabele70314
-Node: Argumenten72342
-Ref: Argumenten-Footnote-174148
-Node: Data typen75020
-Node: Argumenten als variabele of als lijst77257
-Node: Variabel aantal argumenten78998
-Node: Verkeerde type argument79894
-Ref: Verkeerde type argument-Footnote-183802
-Node: message83877
-Ref: message-Footnote-188099
-Node: setq88304
-Node: Setq gebruiken89029
-Node: Tellen92263
-Node: Samenvatting94325
-Node: Foutmelding oefeningen96329
-Node: Oefenen van evaluatie96885
-Node: Hoe te evalueren98112
-Node: Buffernamen99705
-Node: Buffers pakken105773
-Ref: Buffers pakken-Footnote-1108461
-Node: Van buffer verwisselen108711
-Ref: Van buffer verwisselen-Footnote-1112300
-Ref: Van buffer verwisselen-Footnote-2112642
-Node: Buffer grootte en lokatie113396
-Node: Evaluatie oefening115610
-Node: Defuns schrijven115894
-Node: Primitieve functies117187
-Node: defun118422
-Node: Installeer125286
-Node: Effect van installatie126723
-Node: Een defun wijzigen127650
-Node: Interactief129537
-Node: Interactieve vermenigvuldig-met-zeven130720
-Node: vermenigvuldig-met-zeven in detail132850
-Node: Interactieve opties135703
-Node: Permanent installeren139060
-Node: let141573
-Node: Voorkom verwarring143165
-Ref: Voorkom verwarring-Footnote-1145430
-Node: Delen van een let expressie145574
-Node: Voorbeeld let expressie147289
-Ref: Voorbeeld let expressie-Footnote-1149111
-Node: Niet-geïnitialiseerde let variabelen149366
-Node: Hoe let variabelen bindt151140
-Node: Lexical en dynamische binding verschillen152478
-Node: Lexical vs dynamische binding voorbeeld154395
-Node: if156466
-Node: if in meer detail157412
-Node: type-dier in detail160226
-Node: else162876
-Node: Waar en onwaarheid165838
-Node: nil uitgelegd166847
-Node: save-excursion169044
-Node: Point en mark169820
-Node: Template voor save-excursion172931
-Node: Terugblik174219
-Node: defun oefeningen182262
-Node: Buffer rondleiding182735
-Node: Meer vinden183909
-Ref: Meer vinden-Footnote-1186925
-Node: versimpelde-beginning-of-buffer187142
-Node: mark-whole-buffer191646
-Node: mark-whole-buffer overzicht192520
-Node: Body van mark-whole-buffer193892
-Node: append-to-buffer196957
-Node: append-to-buffer overzicht197684
-Node: append interactief200486
-Node: append-to-buffer body203063
-Node: append save-excursion205255
-Ref: let* geïntroduceerd207052
-Node: Buffer gerelateerde terugblik210741
-Node: Buffer oefeningen213144
-Node: Meer complex213669
-Node: copy-to-buffer214780
-Ref: copy-to-buffer-Footnote-1217660
-Node: insert-buffer217880
-Node: insert-buffer code219339
-Node: insert-buffer interactief220348
-Node: Read-only buffer220898
-Node: b for interactief221542
-Node: insert-buffer body222670
-Node: if en or223892
-Node: Voeg or in227046
-Node: Voeg let in229393
-Node: Nieuwe insert-buffer233250
-Node: beginning-of-buffer234471
-Node: Optionele argumenten236121
-Node: beginning-of-buffer opt arg239764
-Node: Ontrafelen beginning-of-buffer240786
-Node: In geval van een groot buffer242140
-Node: In geval van een klein buffer244785
-Node: beginning-of-buffer compleet246563
-Node: Tweede buffer gerelateerde terugblik249607
-Node: optionele oefening251572
-Node: Versmallen en verbreden252096
-Node: Voordelen van versmallen252802
-Node: save-restriction254783
-Node: what-line256904
-Node: versmal oefening261355
-Node: car cdr en cons262403
-Node: Vreemde namen263589
-Node: car en cdr264311
-Node: cons269054
-Node: Bouw een lijst270146
-Ref: Bouw een lijst-Footnote-1271773
-Node: length271979
-Node: nthcdr273590
-Node: nth276699
-Node: setcar278215
-Node: setcdr281195
-Node: cons oefening282868
-Node: Knippen en opslaan van tekst283287
-Node: Tekst opslaan284702
-Node: zap-to-char286822
-Node: Complete zap-to-char287434
-Node: zap-to-char interactief289800
-Node: zap-to-char body291386
-Node: search-forward292935
-Node: progn296096
-Node: Samenvatting zap-to-char297911
-Node: kill-region299067
-Node: Complete kill-region300065
-Node: condition-case304477
-Node: Lisp macro307048
-Node: copy-region-as-kill309681
-Node: Complete copy-region-as-kill310624
-Node: copy-region-as-kill body313495
-Node: last-command en this-command314636
-Node: kill-append functie316974
-Node: kill-new functie321248
-Node: Uitwijding naar C332222
-Node: defvar337756
-Node: Inzien huidige variabele waarde339633
-Node: defvar en asterisk341595
-Node: cons en search-fwd terugblik343649
-Node: zoek oefening346828
-Node: Implementatie van lijsten347631
-Node: Lijsten uitgetekend348867
-Node: Symbolen als ladekast355403
-Node: Lijst oefening357457
-Node: Yanking357823
-Node: Killring overzicht359219
-Node: kill-ring-yank-pointer361031
-Node: yank nthcdr oefeningen363561
-Node: Loops en recursie364306
-Ref: Loops en recursie-Footnote-1365503
-Node: while366024
-Node: Looping met while367456
-Node: Loop voorbeeld369395
-Node: print-elements-of-list373095
-Node: Incrementele loop375682
-Node: Incrementele loop details376314
-Node: Incrementeel voorbeeld377787
-Node: Inc voorbeeld onderdelen380363
-Node: inc voorbeeld samengesteld384500
-Node: Decrementele loop388102
-Node: Decrementeel voorbeeld389574
-Node: Dec voorbeeld onderdelen391165
-Node: Dec voorbeeld samengesteld393253
-Node: dolist dotimes395529
-Node: dolist396361
-Node: dotimes399539
-Node: Recursie401087
-Node: Robots bouwen402299
-Node: Recursive definitie onderdelen404104
-Node: Recursie met lijst406752
-Node: Recursieve driehoek functie410421
-Node: Recursief voorbeeld arg van 1 of 2411799
-Node: Recursief voorbeeld arg van 3 of 4414065
-Node: Recursie met cond417269
-Node: Recursieve patronen419713
-Node: Elke420212
-Node: Accumuleren422791
-Node: Bewaar424171
-Node: Geen uitstel426261
-Node: Zonder uitstel oplossing428986
-Ref: Zonder uitstel oplossing-Footnote-1432948
-Ref: Zonder uitstel oplossing-Footnote-2433072
-Node: Looping oefening433595
-Node: Regexp zoeken434914
-Node: sentence-end437060
-Node: re-search-forward441109
-Node: forward-sentence443764
-Node: Complete forward-sentence444547
-Node: fwd-sentence while loops448251
-Node: fwd-sentence re-search452064
-Node: forward-paragraph454168
-Node: forward-paragraph in het kort456043
-Node: fwd-para let457601
-Node: fwd-para while464532
-Node: Regexp terugblik473388
-Node: re-search oefeningen475978
-Node: Woorden tellen476751
-Node: Waarom woorden tellen477534
-Node: tel-woorden-voorbeeld478686
-Node: Ontwerp tel-woorden-voorbeeld480059
-Node: Witte ruimte bug486799
-Node: recursive-count-words496636
-Node: Tellen voorbeeld509363
-Node: Woorden in een defun509735
-Node: Verdeel en heers511505
-Node: Woorden en symbolen512816
-Node: Syntax514969
-Node: tel-woorden-in-defun518694
-Node: Enkele defuns525368
-Node: Een bestand vinden527888
-Node: lengte-lijst-bestand530648
-Node: Enkele bestanden536246
-Node: lengths-list-many-files537052
-Node: append539979
-Node: Enkele bestanden recursief540633
-Node: De data voorbereiden543719
-Node: Data in detail te tonen544834
-Node: Sorteren545829
-Node: Bestandenlijst547685
-Ref: Bestandenlijst-Footnote-1555760
-Node: Functiedefinities tellen555950
-Node: Een grafiek voorbereiden565559
-Node: Kolommen van een grafiek566936
-Node: grafiek-body-tonen581209
-Node: recursieve-grafiek-body-tonen586006
-Node: Getoonde assen588779
-Node: Lijngrafiek oefening589596
-Node: Initialisatie van Emacs589807
-Node: Standaard configuratie591374
-Ref: Standaard configuratie-Footnote-1593500
-Node: Systeem-brede init593822
-Node: defcustom596083
-Node: Een init bestand beginnen602533
-Node: Tekst en auto-fill605064
-Ref: Tekst en auto-fill-Footnote-1609387
-Ref: Tekst en auto-fill-Footnote-2609680
-Node: Mail aliasen609990
-Node: Indent Tabs Mode610949
-Node: Key bindings611948
-Node: Keymaps617204
-Node: Bestanden laden620037
-Node: Autoload623409
-Node: Eenvoudige uitbreiding626427
-Ref: Eenvoudige uitbreiding-Footnote-1629029
-Node: X11 kleuren629318
-Ref: X11 kleuren-Footnote-1631212
-Node: Diverse631380
-Node: Mode line635740
-Node: Debuggen.641586
-Node: debug642488
-Node: debug-on-entry645788
-Node: debug-on-quit650246
-Node: edebug651299
-Node: Debuggen oefeningen655522
-Node: Conclusie657336
-Node: de-de662801
-Node: Killring665644
-Node: Wat de killring doet666441
-Node: current-kill667999
-Node: Code voor current-kill668699
-Node: current-kill begrijpen671537
-Node: Body van current-kill672374
-Node: Uitwijding over fout675696
-Node: Het element vaststellen676929
-Node: yank680687
-Node: yank-pop683952
-Node: ring bestand686532
-Node: Volledige grafiek686927
-Node: Gelabeld voorbeeld687799
-Node: print-graph varlist689858
-Node: print-Y-axis691638
-Node: toon-Y-as in detail692486
-Node: Hoogte van label693334
-Node: Bereken het restant695400
-Node: Y-as element699417
-Node: Y-axis-column703325
-Node: toon-Y-as enalaatste704884
-Node: print-X-axis706886
-Node: Overeenkomsten verschillen708228
-Node: X-as merktekens709058
-Node: De gehele grafiek afdrukken716165
-Node: De finale versie717300
-Node: Test print-graph721735
-Node: Woorden in defuns grafisch weergeven723450
-Node: lambda726229
-Node: mapcar728052
-Node: Een andere bug730210
-Node: Finale afgedrukte grafiek735907
-Node: Free Software and Free Manuals736880
-Node: GNU Free Documentation License743481
-Node: Index769014
-Node: Over de auteur808195
+Node: Top1609
+Node: Voorwoord24288
+Node: Waarom25754
+Node: Over het lezen van deze tekst26433
+Node: Doelgroep28773
+Node: Geschiedenis van Lisp31776
+Node: Opmerking voor beginners32680
+Node: Dank35424
+Node: Lijsten verwerken36019
+Ref: Lijsten verwerken-Footnote-137475
+Node: Lisp lijsten37631
+Node: Getallen lijsten38561
+Node: Lisp atomen39728
+Node: Witte ruimte in lijsten43643
+Node: Typen van lijsten45001
+Node: Draai een programma46224
+Ref: Draai een programma-Footnote-148779
+Node: Fouten maken48923
+Node: Namen en definities54321
+Node: Lisp interpreter56290
+Node: Complicaties57514
+Node: Byte compiling59766
+Node: Evaluatie60895
+Node: Hoe de interpreter werkt61522
+Node: Geneste lijsten evalueren62895
+Node: Variabelen65583
+Node: fill-column voorbeeld67200
+Node: Void functie68887
+Node: Void variabele70268
+Node: Argumenten72296
+Ref: Argumenten-Footnote-174102
+Node: Data typen74974
+Node: Argumenten als variabele of als lijst77211
+Node: Variabel aantal argumenten78952
+Node: Verkeerde type argument79848
+Ref: Verkeerde type argument-Footnote-183756
+Node: message83831
+Ref: message-Footnote-188053
+Node: setq88258
+Node: Setq gebruiken88983
+Node: Tellen92217
+Node: Samenvatting94279
+Node: Foutmelding oefeningen96283
+Node: Oefenen van evaluatie96839
+Node: Hoe te evalueren98066
+Node: Buffernamen99659
+Node: Buffers pakken105727
+Ref: Buffers pakken-Footnote-1108415
+Node: Van buffer verwisselen108665
+Ref: Van buffer verwisselen-Footnote-1112254
+Ref: Van buffer verwisselen-Footnote-2112596
+Node: Buffer grootte en lokatie113350
+Node: Evaluatie oefening115564
+Node: Defuns schrijven115848
+Node: Primitieve functies117141
+Node: defun118376
+Node: Installeer125240
+Node: Effect van installatie126677
+Node: Een defun wijzigen127604
+Node: Interactief129491
+Node: Interactieve vermenigvuldig-met-zeven130674
+Node: vermenigvuldig-met-zeven in detail132804
+Node: Interactieve opties135657
+Node: Permanent installeren139014
+Node: let141527
+Node: Voorkom verwarring143119
+Ref: Voorkom verwarring-Footnote-1145384
+Node: Delen van een let expressie145528
+Node: Voorbeeld let expressie147243
+Ref: Voorbeeld let expressie-Footnote-1149065
+Node: Niet-geïnitialiseerde let variabelen149320
+Node: Hoe let variabelen bindt151094
+Node: Lexical en dynamische binding verschillen152432
+Node: Lexical vs dynamische binding voorbeeld154349
+Node: if156420
+Node: if in meer detail157366
+Node: type-dier in detail160180
+Node: else162830
+Node: Waar en onwaarheid165792
+Node: nil uitgelegd166801
+Node: save-excursion168998
+Node: Point en mark169774
+Node: Template voor save-excursion172885
+Node: Terugblik174173
+Node: defun oefeningen182216
+Node: Buffer rondleiding182689
+Node: Meer vinden183863
+Ref: Meer vinden-Footnote-1186879
+Node: versimpelde-beginning-of-buffer187096
+Node: mark-whole-buffer191600
+Node: mark-whole-buffer overzicht192474
+Node: Body van mark-whole-buffer193846
+Node: append-to-buffer196911
+Node: append-to-buffer overzicht197638
+Node: append interactief200440
+Node: append-to-buffer body203017
+Node: append save-excursion205209
+Ref: let* geïntroduceerd207006
+Node: Buffer gerelateerde terugblik210695
+Node: Buffer oefeningen213098
+Node: Meer complex213623
+Node: copy-to-buffer214734
+Ref: copy-to-buffer-Footnote-1217614
+Node: insert-buffer217834
+Node: insert-buffer code219293
+Node: insert-buffer interactief220302
+Node: Read-only buffer220852
+Node: b for interactief221496
+Node: insert-buffer body222624
+Node: if en or223846
+Node: Voeg or in227000
+Node: Voeg let in229347
+Node: Nieuwe insert-buffer233204
+Node: beginning-of-buffer234425
+Node: Optionele argumenten236075
+Node: beginning-of-buffer opt arg239718
+Node: Ontrafelen beginning-of-buffer240740
+Node: In geval van een groot buffer242094
+Node: In geval van een klein buffer244739
+Node: beginning-of-buffer compleet246517
+Node: Tweede buffer gerelateerde terugblik249561
+Node: optionele oefening251526
+Node: Versmallen en verbreden252050
+Node: Voordelen van versmallen252756
+Node: save-restriction254737
+Node: what-line256858
+Node: versmal oefening261309
+Node: car cdr en cons262357
+Node: Vreemde namen263543
+Node: car en cdr264265
+Node: cons269008
+Node: Bouw een lijst270100
+Ref: Bouw een lijst-Footnote-1271727
+Node: length271933
+Node: nthcdr273544
+Node: nth276653
+Node: setcar278169
+Node: setcdr281149
+Node: cons oefening282822
+Node: Knippen en opslaan van tekst283241
+Node: Tekst opslaan284656
+Node: zap-to-char286776
+Node: Complete zap-to-char287388
+Node: zap-to-char interactief289754
+Node: zap-to-char body291340
+Node: search-forward292889
+Node: progn296050
+Node: Samenvatting zap-to-char297865
+Node: kill-region299021
+Node: Complete kill-region300019
+Node: condition-case304431
+Node: Lisp macro307002
+Node: copy-region-as-kill309635
+Node: Complete copy-region-as-kill310578
+Node: copy-region-as-kill body313449
+Node: last-command en this-command314590
+Node: kill-append functie316928
+Node: kill-new functie321202
+Node: Uitwijding naar C332176
+Node: defvar337710
+Node: Inzien huidige variabele waarde339587
+Node: defvar en asterisk341549
+Node: cons en search-fwd terugblik343603
+Node: zoek oefening346782
+Node: Implementatie van lijsten347585
+Node: Lijsten uitgetekend348821
+Node: Symbolen als ladekast355357
+Node: Lijst oefening357411
+Node: Yanking357777
+Node: Killring overzicht359173
+Node: kill-ring-yank-pointer360985
+Node: yank nthcdr oefeningen363515
+Node: Loops en recursie364260
+Ref: Loops en recursie-Footnote-1365457
+Node: while365978
+Node: Looping met while367410
+Node: Loop voorbeeld369349
+Node: print-elements-of-list373049
+Node: Incrementele loop375636
+Node: Incrementele loop details376268
+Node: Incrementeel voorbeeld377741
+Node: Inc voorbeeld onderdelen380317
+Node: inc voorbeeld samengesteld384454
+Node: Decrementele loop388056
+Node: Decrementeel voorbeeld389528
+Node: Dec voorbeeld onderdelen391119
+Node: Dec voorbeeld samengesteld393207
+Node: dolist dotimes395483
+Node: dolist396315
+Node: dotimes399493
+Node: Recursie401041
+Node: Robots bouwen402253
+Node: Recursive definitie onderdelen404058
+Node: Recursie met lijst406706
+Node: Recursieve driehoek functie410375
+Node: Recursief voorbeeld arg van 1 of 2411753
+Node: Recursief voorbeeld arg van 3 of 4414019
+Node: Recursie met cond417223
+Node: Recursieve patronen419667
+Node: Elke420166
+Node: Accumuleren422745
+Node: Bewaar424125
+Node: Geen uitstel426215
+Node: Zonder uitstel oplossing428940
+Ref: Zonder uitstel oplossing-Footnote-1432902
+Ref: Zonder uitstel oplossing-Footnote-2433026
+Node: Looping oefening433549
+Node: Regexp zoeken434868
+Node: sentence-end437014
+Node: re-search-forward441063
+Node: forward-sentence443718
+Node: Complete forward-sentence444501
+Node: fwd-sentence while loops448205
+Node: fwd-sentence re-search452018
+Node: forward-paragraph454122
+Node: forward-paragraph in het kort455997
+Node: fwd-para let457555
+Node: fwd-para while464486
+Node: Regexp terugblik473342
+Node: re-search oefeningen475932
+Node: Woorden tellen476705
+Node: Waarom woorden tellen477488
+Node: tel-woorden-voorbeeld478640
+Node: Ontwerp tel-woorden-voorbeeld480013
+Node: Witte ruimte bug486753
+Node: recursive-count-words496590
+Node: Tellen voorbeeld509317
+Node: Woorden in een defun509689
+Node: Verdeel en heers511459
+Node: Woorden en symbolen512770
+Node: Syntax514923
+Node: tel-woorden-in-defun518648
+Node: Enkele defuns525322
+Node: Een bestand vinden527842
+Node: lengte-lijst-bestand530602
+Node: Enkele bestanden536200
+Node: lengths-list-many-files537006
+Node: append539933
+Node: Enkele bestanden recursief540587
+Node: De data voorbereiden543673
+Node: Data in detail te tonen544788
+Node: Sorteren545783
+Node: Bestandenlijst547639
+Ref: Bestandenlijst-Footnote-1555714
+Node: Functiedefinities tellen555904
+Node: Een grafiek voorbereiden565513
+Node: Kolommen van een grafiek566890
+Node: grafiek-body-tonen581163
+Node: recursieve-grafiek-body-tonen585960
+Node: Getoonde assen588733
+Node: Lijngrafiek oefening589550
+Node: Initialisatie van Emacs589761
+Node: Standaard configuratie591328
+Ref: Standaard configuratie-Footnote-1593454
+Node: Systeem-brede init593776
+Node: defcustom596037
+Node: Een init bestand beginnen602487
+Node: Tekst en auto-fill605018
+Ref: Tekst en auto-fill-Footnote-1609341
+Ref: Tekst en auto-fill-Footnote-2609634
+Node: Mail aliasen609944
+Node: Indent Tabs Mode610903
+Node: Key bindings611902
+Node: Keymaps617158
+Node: Bestanden laden619991
+Node: Autoload623363
+Node: Eenvoudige uitbreiding626381
+Ref: Eenvoudige uitbreiding-Footnote-1628983
+Node: X11 kleuren629272
+Ref: X11 kleuren-Footnote-1631166
+Node: Diverse631334
+Node: Mode line635694
+Node: Debuggen.641540
+Node: debug642442
+Node: debug-on-entry645742
+Node: debug-on-quit650200
+Node: edebug651253
+Node: Debuggen oefeningen655476
+Node: Conclusie657290
+Node: de-de662755
+Node: Killring665598
+Node: Wat de killring doet666395
+Node: current-kill667953
+Node: Code voor current-kill668653
+Node: current-kill begrijpen671491
+Node: Body van current-kill672328
+Node: Uitwijding over fout675650
+Node: Het element vaststellen676883
+Node: yank680641
+Node: yank-pop683906
+Node: ring bestand686486
+Node: Volledige grafiek686881
+Node: Gelabeld voorbeeld687753
+Node: print-graph varlist689812
+Node: print-Y-axis691592
+Node: toon-Y-as in detail692440
+Node: Hoogte van label693288
+Node: Bereken het restant695354
+Node: Y-as element699371
+Node: Y-axis-column703279
+Node: toon-Y-as enalaatste704838
+Node: print-X-axis706840
+Node: Overeenkomsten verschillen708182
+Node: X-as merktekens709012
+Node: De gehele grafiek afdrukken716119
+Node: De finale versie717254
+Node: Test print-graph721689
+Node: Woorden in defuns grafisch weergeven723404
+Node: lambda726183
+Node: mapcar728006
+Node: Een andere bug730164
+Node: Finale afgedrukte grafiek735861
+Node: Free Software and Free Manuals736834
+Node: GNU Free Documentation License743435
+Node: Index768968
+Node: Over de auteur808149
 
 End Tag Table
 

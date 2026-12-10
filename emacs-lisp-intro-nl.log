@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdfetex 2025.11.26)  8 DEC 2026 22:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdfetex 2025.11.26)  9 DEC 2026 22:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -179,9 +179,8 @@ Writing index file emacs-lisp-intro-nl.cp
 texinfo.tex: doing @include of /dev/null
 
 (/dev/null) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3]
-Variable `EMACSVER', used in @value, is not set. [4]
-(/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.toc) [-1]
-(/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.toc)
+[4] (/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.toc)
+[-1] (/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.toc)
 (/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.toc [-2]
 [-3] [-4] [-5] [-6] [-7]) [-8]
 (/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.toc)
@@ -767,10 +766,10 @@ texinfo.tex: doing @include of doclicense.texi
 (/home/elpa/elpa/packages/emacs-lisp-intro-nl/emacs-lisp-intro-nl.cps [277]
 [278] [279] [280] [281]) [282] [283] ) 
 Here is how much of TeX's memory you used:
- 5519 strings out of 497075
- 67985 string characters out of 6206386
- 132031 words of memory out of 5000000
- 5995 multiletter control sequences out of 15000+600000
+ 5518 strings out of 497075
+ 67974 string characters out of 6206386
+ 132021 words of memory out of 5000000
+ 5994 multiletter control sequences out of 15000+600000
  37169 words of font info for 128 fonts, out of 8000000 for 9000
  57 hyphenation exceptions out of 8191
  16i,6n,16p,664b,491s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -795,7 +794,7 @@ fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/tex
 live/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
-Output written on emacs-lisp-intro-nl.pdf (299 pages, 1090591 bytes).
+Output written on emacs-lisp-intro-nl.pdf (299 pages, 1090424 bytes).
 PDF statistics:
  3779 PDF objects out of 4296 (max. 8388607)
  3331 compressed objects within 34 object streams

@@ -115,7 +115,7 @@ geen programmeur zijn.
 Edition @value{edition-number}, @value{update-date}
 @end ifset
 @sp 1
-Gedistribueerd met Emacs versie @value{EMACSVER}.
+Gesynchroniseerd met Emacs versie 32.0.
 @sp 1
 Copyright @copyright{} 1990--1995, 1997, 2001--2026 Free Software
 Foundation, Inc.
